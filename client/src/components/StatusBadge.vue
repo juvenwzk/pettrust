@@ -52,12 +52,13 @@ export default {
   letter-spacing: 0.2px;
   white-space: nowrap;
 }
-.st-pending   { background: #e6a23c; }   /* 琥珀：待处理 */
-.st-accepted  { background: #2a9d8f; }   /* 品牌青绿：已接单 */
-.st-servicing { background: #3d8bd4; }   /* 蓝：进行中 */
-.st-review    { background: #7c5cbf; }   /* 紫：待评价 */
-.st-completed { background: #52a67b; }   /* 绿：终态-完结 */
-.st-canceled  { background: #9aa5b1; }   /* 灰：终态-取消 */
-.st-disputed  { background: #e76f51; }   /* 橙红：争议 */
-.st-defaulted { background: #c0392b; }   /* 红：违约 */
+.st-pending   { background: #c98a2a; }   /* 金棕：待处理 */
+.st-accepted  { background: #6d9a7c; }   /* 暖绿：已接单 */
+.st-servicing { background: #5f7f9e; }   /* 雾蓝：进行中 */
+.st-review    { background: #8a6a9e; }   /* 藕紫：待评价 */
+.st-completed { background: #5f8a6f; }   /* 墨绿：终态-完结 */
+.st-canceled  { background: #a89a8e; }   /* 暖灰：终态-取消 */
+.st-disputed  { background: #c4674a; }   /* 陶红：争议 */
+.st-defaulted { background: #a83c2c; }   /* 砖红：违约 */
 </style>
+

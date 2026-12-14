@@ -31,7 +31,7 @@ export default {
   height: 88px;
   margin: 0 auto 20px;
   border-radius: 50%;
-  background: var(--pt-primary-50);
+  background: linear-gradient(150deg, #fff3e2, #ffe8cf);
   font-size: 40px;
   line-height: 1;
 }
@@ -49,3 +49,4 @@ export default {
   line-height: 1.7;
 }
 </style>
+

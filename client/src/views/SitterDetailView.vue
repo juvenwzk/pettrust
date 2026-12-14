@@ -162,7 +162,7 @@ export default {
 .profile-cover {
   position: relative;
   height: 116px;
-  background: linear-gradient(120deg, #2a9d8f 0%, #35b3a3 55%, #7fd0c4 100%);
+  background: linear-gradient(120deg, #ffd9ae 0%, #ffbf80 50%, #f29d55 100%);
 }
 .cover-pattern {
   position: absolute;
@@ -270,3 +270,4 @@ export default {
   .detail-name { font-size: 23px; }
 }
 </style>
+

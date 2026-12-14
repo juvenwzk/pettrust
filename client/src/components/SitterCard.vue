@@ -73,8 +73,8 @@ export default {
 /* ---- 封面 ---- */
 .sitter-cover {
   position: relative;
-  height: 92px;
-  background: linear-gradient(120deg, #2a9d8f 0%, #35b3a3 55%, #7fd0c4 100%);
+  height: 104px;
+  background: linear-gradient(120deg, #ffd9ae 0%, #ffbf80 50%, #f29d55 100%);
 }
 .cover-pattern {
   position: absolute;
@@ -89,8 +89,8 @@ export default {
   right: 12px;
   padding: 4px 12px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--pt-primary-dark);
+  background: rgba(255, 255, 255, 0.94);
+  color: #a0500f;
   font-size: 12px;
   font-weight: 600;
   backdrop-filter: blur(2px);
@@ -195,3 +195,4 @@ export default {
   .sitter-price .price { font-size: 18px; }
 }
 </style>
+

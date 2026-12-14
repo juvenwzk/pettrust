@@ -11,7 +11,7 @@
 
       <div class="dash-grid">
         <div class="card stat-card">
-          <div class="stat-icon" style="background: #e8f5f3; color: #21867a">🐾</div>
+          <div class="stat-icon" style="background: #fff0dc; color: #b4501a">🐾</div>
           <p class="stat-label">我的宠物</p>
           <p class="stat-value">{{ petCount }}</p>
           <router-link to="/owner/pets" class="stat-link">{{ petCount ? '管理宠物档案 →' : '去添加宠物 →' }}</router-link>
@@ -98,3 +98,4 @@ export default {
 .welcome-item { font-size: 14px; color: var(--pt-text); }
 .hint { margin: 0; padding-top: 14px; border-top: 1px dashed var(--pt-border); color: var(--pt-text-light); font-size: 13px; }
 </style>
+

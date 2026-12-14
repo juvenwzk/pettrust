@@ -80,7 +80,7 @@ export default {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  background: linear-gradient(180deg, #eef8f6 0%, var(--pt-bg) 340px);
+  background: radial-gradient(circle at 50% 0%, #ffe8cb 0%, rgba(255,232,203,0) 46%), linear-gradient(180deg, #fff6e9 0%, var(--pt-bg) 360px);
   padding-top: 64px;
 }
 .narrow { width: 100%; max-width: 440px; }
@@ -94,7 +94,7 @@ export default {
   height: 48px;
   margin-bottom: 14px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--pt-primary) 0%, #35b3a3 100%);
+  background: linear-gradient(135deg, #ffb45f 0%, #f47b2f 100%);
   color: #fff;
   font-size: 24px;
   font-weight: 700;
@@ -118,3 +118,4 @@ export default {
   .auth-title { font-size: 22px; }
 }
 </style>
+

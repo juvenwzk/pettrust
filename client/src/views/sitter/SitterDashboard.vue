@@ -17,7 +17,7 @@
           <router-link to="/sitter/orders" class="stat-link">去订单管理处理 →</router-link>
         </div>
         <div class="card stat-card">
-          <div class="stat-icon" style="background: #e8f5f3; color: #21867a">📸</div>
+          <div class="stat-icon" style="background: #eef4ec; color: #4f7a5c">📸</div>
           <p class="stat-label">待打卡订单</p>
           <p class="stat-value">{{ acceptedCount }}</p>
           <p class="stat-hint">接单后请准时上门并完成打卡</p>
@@ -97,3 +97,4 @@ export default {
 .welcome-item { font-size: 14px; color: var(--pt-text); }
 .hint { margin: 0; padding-top: 14px; border-top: 1px dashed var(--pt-border); color: var(--pt-text-light); font-size: 13px; }
 </style>
+

@@ -87,7 +87,7 @@ export default {
   position: relative;
   width: 100%;
   padding-top: 58%;
-  background: var(--pt-primary-50);
+  background: linear-gradient(160deg, #fff6ea, #ffeeda);
   overflow: hidden;
 }
 .pet-photo::after {
@@ -124,8 +124,8 @@ export default {
   font-size: 12px;
   font-weight: 600;
 }
-.pet-status.ok { background: var(--pt-success); }
-.pet-status.info { background: var(--pt-primary); }
+.pet-status.ok { background: #6d9a7c; }
+.pet-status.info { background: #e08a3c; }
 
 /* ---- 正文 ---- */
 .pet-body {
@@ -176,3 +176,4 @@ export default {
   .pet-photo { padding-top: 72%; }
 }
 </style>
+
