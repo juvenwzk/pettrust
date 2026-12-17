@@ -4,9 +4,10 @@
 var HomeView = {
   data: function () {
     return {
-      slides: SLIDES,
-      current: 0,
-      timer: null,
+      heroShots: SLIDES.map(function (s) { return s.img; }),
+      heroVideo: '',
+      bgIndex: 0,
+      bgTimer: null,
       services: SERVICES,
       flow: FLOW,
       reviews: REVIEWS,
@@ -29,28 +30,39 @@ var HomeView = {
   },
   template: `
   <div>
-    <!-- 轮播 -->
-    <div class="hero" @mouseenter="stop" @mouseleave="start">
-      <div v-for="(s, i) in slides" :key="i" class="slide"
-           :class="{'is-active': i === current}" :style="{backgroundImage: 'url(' + s.img + ')'}">
-        <div class="container slide-inner">
-          <span class="slide-tag">{{ s.tag }}</span>
-          <h1 v-html="s.title.replace('|', '<br>')"></h1>
-          <p>{{ s.text }}</p>
-          <div class="slide-actions">
-            <router-link v-for="(a, j) in s.actions" :key="j" :to="a.to"
-                         class="btn" :class="a.primary ? 'btn--primary' : 'btn--ghost'">{{ a.label }}</router-link>
-          </div>
+    <!-- 全屏 Hero -->
+    <section class="hx">
+      <div class="hx-bg">
+        <video v-if="heroVideo" :src="heroVideo" autoplay loop muted playsinline></video>
+        <img v-for="(src, i) in heroShots" :key="i" :src="src" :class="{'is-on': i === bgIndex}" alt="" aria-hidden="true">
+      </div>
+
+      <div class="hx-inner">
+        <h1 class="hx-word hx-word--1">托付</h1>
+        <h1 class="hx-word hx-word--2">每一程</h1>
+        <h1 class="hx-word hx-word--3">都安心</h1>
+
+        <p class="hx-desc">宠物托运、上门喂养与家庭寄养，全程一次交接，行程、照片与健康档案都在同一个订单里。</p>
+
+        <div class="hx-stat hx-stat--tr">
+          <em class="hx-line hx-line--up" aria-hidden="true"></em>
+          <div class="hx-num hx-num--right"><b>+12.8万</b><span>累计完成托付</span></div>
+        </div>
+
+        <div class="hx-stat hx-stat--bl">
+          <div class="hx-num"><b>+46</b><span>座城市在服务</span></div>
+          <em class="hx-line hx-line--down" aria-hidden="true"></em>
+        </div>
+
+        <div class="hx-stat hx-stat--br">
+          <em class="hx-line hx-line--down" aria-hidden="true"></em>
+          <div class="hx-num hx-num--right"><b>+320</b><span>家认证寄养家庭</span></div>
         </div>
       </div>
-      <button class="hero-arrow prev" aria-label="上一张" @click="go(current - 1)">‹</button>
-      <button class="hero-arrow next" aria-label="下一张" @click="go(current + 1)">›</button>
-      <div class="hero-dots">
-        <button v-for="(s, i) in slides" :key="i" type="button"
-                :class="{'is-active': i === current}" :aria-label="'第 ' + (i + 1) + ' 张'"
-                @click="go(i)"></button>
-      </div>
-    </div>
+
+      <div class="hx-fade" aria-hidden="true"></div>
+      <button class="hx-scroll" type="button" @click="scrollNext">向下查看服务 ↓</button>
+    </section>
 
     <!-- 快捷查询 -->
     <div class="container quick">
@@ -204,21 +216,25 @@ var HomeView = {
       </div>
     </section>
   </div>`,
-  mounted: function () { this.start(); },
-  beforeDestroy: function () { this.stop(); },
+  mounted: function () { this.startBg(); },
+  beforeDestroy: function () { this.stopBg(); },
   methods: {
-    go: function (i) {
-      var n = this.slides.length;
-      this.current = (i + n) % n;
-      this.start();
-    },
-    start: function () {
+    /* 三张实景图轮换，1.6s 淡入；填入 heroVideo 后视频接管背景 */
+    startBg: function () {
       var self = this;
-      this.stop();
-      this.timer = setInterval(function () { self.go(self.current + 1); }, 6500);
+      this.stopBg();
+      if (this.heroVideo || this.heroShots.length < 2) return;
+      this.bgTimer = setInterval(function () {
+        self.bgIndex = (self.bgIndex + 1) % self.heroShots.length;
+      }, 5200);
     },
-    stop: function () {
-      if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    stopBg: function () {
+      if (this.bgTimer) { clearInterval(this.bgTimer); this.bgTimer = null; }
+    },
+    scrollNext: function () {
+      var el = this.$el.querySelector('.quick') || this.$el.querySelector('.section');
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
     },
     quickQuote: function () {
       this.$router.push({
