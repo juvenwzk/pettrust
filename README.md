@@ -47,7 +47,7 @@ pettrust/
 │  ├─ seed_data.py       # 城市里程、服务项目、状态机、12 条演示订单
 │  └─ petturst.db        # 运行时生成，删除即重置
 ├─ scripts/
-│  └─ gen_china_map.py   # 生成首页中国地图底图（DataV.GeoAtlas → 投影/简化 → static/js/china_map.js）
+│  └─ gen_china_map.py   # 生成首页地图底图（中国 DataV + 周边国家 Natural Earth → 投影/裁剪/简化 → static/js/china_map.js）
 └─ docs/                 # 启动指南 / 技术方案 / 验收对照 / 开发记录 / 期末设计报告
 ```
 

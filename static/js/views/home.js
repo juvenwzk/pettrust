@@ -13,7 +13,7 @@ var HomeView = {
       quick: { service: 'ride', from: '广州', to: '长沙', weight: 0 },
       cities: CITY_LIST,
       weights: WEIGHT_LABEL,
-      map: window.CNMAP || { w: 1000, h: 1000, land: '', dash: '', cities: [], labels: [] },
+      map: window.CNMAP || { w: 1000, h: 1000, land: '', dash: '', nb: '', cities: [], labels: [], countries: [] },
       mapZoom: 1
     };
   },
@@ -184,9 +184,16 @@ var HomeView = {
             </ol>
 
             <p class="map-note">
-              底图：阿里 DataV.GeoAtlas 行政区划数据，含台湾省、香港／澳门特别行政区、南海诸岛及南海断续线；
-              按 1:4000 万比例尺简化绘制。本图为课程演示示意，不作测绘、出版或行政界线依据。
+              底图：中国取自阿里 DataV.GeoAtlas 行政区划，含台湾省、香港／澳门特别行政区、南海诸岛及南海断续线；
+              周边国家取自 Natural Earth 1:5000 万国界，仅作方位参照，不作界线依据。本图为课程演示示意，
+              不作测绘、出版或行政界线依据。
             </p>
+
+            <ul class="map-legend">
+              <li><i class="sw sw--cn"></i>中国 · 服务范围</li>
+              <li><i class="sw sw--nb"></i>周边国家</li>
+              <li><i class="sw sw--pin"></i>点位大小＝累计托付量</li>
+            </ul>
           </div>
 
           <figure class="map-card">
@@ -206,15 +213,21 @@ var HomeView = {
                     <path d="M44 0H0v44" fill="none" stroke="rgba(17,17,17,.15)" stroke-width="1.4"></path>
                   </pattern>
                   <clipPath id="mapLandClip"><path :d="map.land"></path></clipPath>
+                  <clipPath id="mapNbClip"><path :d="map.nb"></path></clipPath>
                 </defs>
                 <rect :width="map.w" :height="map.h" fill="#8ad7f5"></rect>
                 <rect :width="map.w" :height="map.h" fill="url(#mapGrid)"></rect>
+                <path :d="map.nb" fill="#ece7dc" stroke="rgba(17,17,17,.34)" stroke-width="1.7" stroke-linejoin="round"></path>
+                <g clip-path="url(#mapNbClip)">
+                  <rect :width="map.w" :height="map.h" fill="url(#mapGrid)"></rect>
+                </g>
                 <path :d="map.land" fill="#f8e6cc" stroke="#111" stroke-width="3" stroke-linejoin="round"></path>
                 <g clip-path="url(#mapLandClip)">
                   <rect :width="map.w" :height="map.h" fill="url(#mapGrid)"></rect>
                 </g>
                 <path :d="map.dash" fill="#111" stroke="#111" stroke-width="1.5" stroke-linejoin="round"></path>
                 <text v-for="l in map.labels" :key="l.t" :x="l.x" :y="l.y" :text-anchor="l.a || 'middle'" class="map-sea-label">{{ l.t }}</text>
+                <text v-for="c in map.countries" :key="c.t" :x="c.x" :y="c.y" :font-size="c.fs" class="map-country">{{ c.t }}</text>
 
                 <g v-for="c in mapCities" :key="c.n" class="map-pin">
                   <title>{{ c.n }} · 累计 {{ c.vText }} 单</title>
