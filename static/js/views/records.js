@@ -35,7 +35,12 @@ var RecordsView = {
       return c;
     },
     canDelete: function () { return !!this.user; },
-    apiOk: function () { return PT.store.apiOk; }
+    apiOk: function () { return PT.store.apiOk; },
+    serviceName: function () {
+      var key = this.filter.service;
+      var hit = SERVICES.filter(function (s) { return s.key === key; })[0];
+      return hit ? hit.name : '所选服务';
+    }
   },
   template: `
   <div>
@@ -85,7 +90,9 @@ var RecordsView = {
                              :deletable="canDelete" @delete="askDelete"></pt-record-row>
               <tr v-if="!list.length">
                 <td colspan="7" class="empty-cell">
-                  没有符合条件的记录。试试清空筛选条件，或先去 <router-link class="link" to="/order">下一单</router-link>。
+                  <template v-if="filter.service">「{{ serviceName }}」暂时没有订单记录。</template>
+                  <template v-else>没有符合条件的记录。</template>
+                  试试清空筛选条件，或先去 <router-link class="link" to="/order">下一单</router-link>。
                 </td>
               </tr>
             </tbody>

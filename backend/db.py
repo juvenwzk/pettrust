@@ -10,7 +10,7 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-from seed_data import SEED_ORDERS
+from seed_data import SEED_ORDERS, SERVICES
 
 DB_PATH = Path(__file__).with_name("petturst.db")
 
@@ -80,6 +80,12 @@ def init_db() -> None:
         cols = [r["name"] for r in conn.execute("PRAGMA table_info(orders)").fetchall()]
         if "user_id" not in cols:
             conn.execute("ALTER TABLE orders ADD COLUMN user_id INTEGER")
+        # 服务名统一以 SERVICES 为准：旧库里的「家庭寄养 / 健康档案」等简写按 service_key 纠正
+        for s in SERVICES:
+            conn.execute(
+                "UPDATE orders SET service_name = ? WHERE service_key = ? AND service_name <> ?",
+                (s["name"], s["key"], s["name"]),
+            )
         count = conn.execute("SELECT COUNT(*) AS c FROM orders").fetchone()["c"]
         if count == 0:
             conn.executemany(

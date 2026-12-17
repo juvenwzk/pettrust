@@ -159,7 +159,7 @@ Vue.component('pt-footer', {
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 宠信 PetTrust · 本站为课程作业演示页面，数据均为示例</span>
+        <span>© 2026 宠信 PetTrust · 版本 v2026.12.18 · 本站为课程作业演示页面，数据均为示例</span>
         <span class="api-state" :class="{'is-ok': apiOk}">
           <i class="api-dot"></i><span>{{ apiText }}</span>
         </span>

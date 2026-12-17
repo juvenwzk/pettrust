@@ -46,10 +46,21 @@ PT.valid = {
 };
 
 /* 中文服务名 → 服务键；接口返回 service_key 时优先用它 */
+PT.SERVICE_ALIAS = {
+  '家庭寄养': 'foster', '寄养': 'foster',
+  '健康档案': 'health', '宠物健康': 'health',
+  '专车托运': 'ride', '宠物托运': 'ride',
+  '上门喂养': 'feed', '门到门': 'escort', '接送': 'escort'
+};
+
 PT.serviceKeyOf = function (name, key) {
   if (key) return key;
   for (var i = 0; i < SERVICES.length; i++) {
     if (SERVICES[i].name === name) return SERVICES[i].key;
+  }
+  if (PT.SERVICE_ALIAS[name]) return PT.SERVICE_ALIAS[name];
+  for (var a in PT.SERVICE_ALIAS) {
+    if (name && String(name).indexOf(a) > -1) return PT.SERVICE_ALIAS[a];
   }
   return '';
 };
