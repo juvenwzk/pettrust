@@ -14,7 +14,7 @@ from datetime import date as date_cls, datetime
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -74,6 +74,32 @@ class MessageIn(BaseModel):
     name: str = Field(min_length=1, max_length=20)
     phone: str = Field(pattern=r"^1[3-9]\d{9}$")
     content: str = Field(min_length=5, max_length=500)
+
+
+class RegisterIn(BaseModel):
+    username: str = Field(pattern=r"^[A-Za-z0-9_]{6,20}$", description="6-20 位字母、数字、下划线")
+    nickname: str = Field(min_length=2, max_length=12)
+    phone: str = Field(pattern=r"^1[3-9]\d{9}$")
+    password: str = Field(pattern=r"^[A-Za-z0-9_.@-]{6,20}$")
+
+
+class LoginIn(BaseModel):
+    username: str = Field(min_length=1, max_length=20)
+    password: str = Field(min_length=1, max_length=64)
+
+
+# ----------------------------------------------------------------- 登录态
+def token_of(authorization: Optional[str]) -> str:
+    if authorization and authorization.lower().startswith("bearer "):
+        return authorization[7:].strip()
+    return ""
+
+
+def current_user(authorization: Optional[str] = Header(default=None)) -> dict:
+    user = db.user_by_token(token_of(authorization))
+    if not user:
+        raise HTTPException(status_code=401, detail="登录状态已失效，请重新登录")
+    return user
 
 
 # ----------------------------------------------------------------- 工具
@@ -211,6 +237,47 @@ def patch_status(order_id: str, payload: StatusIn):
     return with_timeline(updated)
 
 
+# ----------------------------------------------------------------- 账号
+@app.post("/api/auth/register", status_code=201, summary="注册并自动登录")
+def register(payload: RegisterIn):
+    if db.get_user_by_username(payload.username):
+        raise HTTPException(status_code=409, detail="这个用户名已经被注册了")
+    row = db.create_user(payload.username, payload.nickname, payload.phone, payload.password)
+    token = db.create_session(row["id"])
+    return {"token": token, "user": db.public_user(row)}
+
+
+@app.post("/api/auth/login", summary="登录，返回 token")
+def login(payload: LoginIn):
+    row = db.get_user_by_username(payload.username)
+    if not row or not db.verify_password(payload.password, row["salt"], row["pwd_hash"]):
+        raise HTTPException(status_code=401, detail="用户名或密码不正确")
+    token = db.create_session(row["id"])
+    return {"token": token, "user": db.public_user(row)}
+
+
+@app.post("/api/auth/logout", summary="退出登录（销毁 token）")
+def logout(authorization: Optional[str] = Header(default=None)):
+    db.delete_session(token_of(authorization))
+    return {"ok": True}
+
+
+@app.get("/api/auth/me", summary="当前登录用户")
+def me(user: dict = Depends(current_user)):  # noqa: B008 - FastAPI 依赖注入
+    return db.public_user(user)
+
+
+@app.delete("/api/orders/{order_id}", summary="删除订单（需登录，且手机号与订单一致）")
+def delete_order(order_id: str, user: dict = Depends(current_user)):  # noqa: B008
+    order = db.get_order(order_id)
+    if not order:
+        raise HTTPException(status_code=404, detail="订单不存在")
+    if str(order.get("phone", "")) != str(user.get("phone", "")):
+        raise HTTPException(status_code=403, detail="只能删除自己名下（手机号一致）的订单")
+    db.delete_order(order_id)
+    return {"ok": True, "id": order_id, "message": f"订单 {order_id} 已删除"}
+
+
 # ----------------------------------------------------------------- 留言
 @app.post("/api/messages", status_code=201, summary="提交留言")
 def post_message(payload: MessageIn):
@@ -232,3 +299,6 @@ def index_page():
 
 if (ROOT / "assets").exists():
     app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
+
+if (ROOT / "static").exists():
+    app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")

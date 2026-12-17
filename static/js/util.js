@@ -1,0 +1,74 @@
+/* =========================================================
+   工具函数与校验规则（正则集中在这里，表单校验统一调用）
+   ========================================================= */
+var PT = window.PT || {};
+window.PT = PT;
+
+PT.money = function (n) {
+  return '¥' + Math.round(Number(n) || 0).toLocaleString('zh-CN');
+};
+
+PT.distKm = function (a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 24;
+  if (CITIES[a] === undefined || CITIES[b] === undefined) return 0;
+  return Math.abs(CITIES[a] - CITIES[b]);
+};
+
+PT.todayStr = function () {
+  var d = new Date();
+  var p = function (n) { return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+};
+
+PT.maskPhone = function (p) {
+  return String(p || '').replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
+};
+
+/* 轻提示：用 jQuery 控制显隐 */
+PT.toast = function (msg) {
+  var $t = $('#toast');
+  $t.text(msg).addClass('is-show');
+  clearTimeout(PT._toastTimer);
+  PT._toastTimer = setTimeout(function () { $t.removeClass('is-show'); }, 2600);
+};
+
+/* 表单校验规则：返回 true 表示通过 */
+PT.valid = {
+  name: function (v) { return String(v || '').trim().length >= 2; },
+  phone: function (v) { return /^1[3-9]\d{9}$/.test(String(v || '').trim()); },
+  weight: function (v) { var n = Number(v); return v !== '' && n >= 0.5 && n <= 90; },
+  breed: function (v) { return String(v || '').trim().length > 0; },
+  date: function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && v >= PT.todayStr(); },
+  password: function (v) { return /^[A-Za-z0-9_.@-]{6,20}$/.test(String(v || '')); },
+  content: function (v) { return String(v || '').trim().length >= 5; },
+  agree: function (v) { return !!v; }
+};
+
+PT.serverOrderToRecord = function (o) {
+  return {
+    id: o.id,
+    pet: o.breed,
+    weight: o.weight,
+    from: o.from_city,
+    to: o.to_city,
+    service: o.service_name,
+    date: o.date,
+    status: o.status,
+    price: o.price,
+    owner: o.owner,
+    phone: o.phone,
+    vaccine: o.vaccine,
+    note: o.note,
+    priceText: o.price_text,
+    timeline: o.timeline,
+    nextStatus: o.next_status || []
+  };
+};
+
+/* 状态 → 时间线节点下标 */
+PT.timelineIndex = function (status) {
+  if (status === '运输中' || status === '寄养中') return 2;
+  var i = STATUS_ORDER.indexOf(status);
+  return i < 0 ? 0 : i;
+};

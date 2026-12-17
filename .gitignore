@@ -4,6 +4,10 @@ __pycache__/
 .venv/
 .env
 
+# 运行时生成的 SQLite 数据库（首次启动自动重建并写入种子数据）
+backend/*.db
+backend/*.db-journal
+
 # Node（旧版前端遗留，已移除）
 node_modules/
 dist/

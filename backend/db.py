@@ -4,6 +4,8 @@
 数据库文件与代码同级（backend/petturst.db），删掉即可重置。
 """
 
+import hashlib
+import secrets
 import sqlite3
 from datetime import datetime
 from pathlib import Path
@@ -40,8 +42,25 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS users (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    username   TEXT NOT NULL UNIQUE,
+    nickname   TEXT NOT NULL,
+    phone      TEXT NOT NULL,
+    pwd_hash   TEXT NOT NULL,
+    salt       TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    token      TEXT PRIMARY KEY,
+    user_id    INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_orders_date ON orders(date DESC);
 CREATE INDEX IF NOT EXISTS idx_orders_service ON orders(service_key);
+CREATE INDEX IF NOT EXISTS idx_orders_phone ON orders(phone);
 """
 
 
@@ -64,6 +83,19 @@ def init_db() -> None:
                     from_city, to_city, date, status, price, vaccine, note, created_at)
                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 [row + (datetime.now().isoformat(timespec="seconds"),) for row in SEED_ORDERS],
+            )
+        # 演示账号：kangcode / pt123456（手机号与部分种子订单一致，便于体验删除功能）
+        users = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"]
+        if users == 0:
+            salt = secrets.token_hex(8)
+            conn.execute(
+                """INSERT INTO users (username, nickname, phone, pwd_hash, salt, created_at)
+                   VALUES (?,?,?,?,?,?)""",
+                (
+                    "kangcode", "王同学", "13800138000",
+                    hash_password("pt123456", salt), salt,
+                    datetime.now().isoformat(timespec="seconds"),
+                ),
             )
         conn.commit()
     finally:
@@ -190,5 +222,100 @@ def order_stats() -> dict:
             "by_status": by_status,
             "cities_touched": city_row["c"],
         }
+    finally:
+        conn.close()
+
+
+# ----------------------------------------------------------------- 删除订单
+def delete_order(order_id: str) -> bool:
+    conn = connect()
+    try:
+        cur = conn.execute("DELETE FROM orders WHERE id = ?", (order_id,))
+        conn.commit()
+        return cur.rowcount > 0
+    finally:
+        conn.close()
+
+
+# ----------------------------------------------------------------- 账号与登录
+def hash_password(password: str, salt: str) -> str:
+    """加盐 SHA-256：课程作业够用，生产环境请换 bcrypt / argon2。"""
+    return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+
+
+def verify_password(password: str, salt: str, pwd_hash: str) -> bool:
+    return secrets.compare_digest(hash_password(password, salt), pwd_hash)
+
+
+def public_user(row) -> dict:
+    """对外暴露的用户信息：不含盐与密码哈希。"""
+    return {
+        "id": row["id"],
+        "username": row["username"],
+        "nickname": row["nickname"],
+        "phone": row["phone"],
+    }
+
+
+def create_user(username: str, nickname: str, phone: str, password: str) -> dict:
+    salt = secrets.token_hex(8)
+    conn = connect()
+    try:
+        conn.execute(
+            """INSERT INTO users (username, nickname, phone, pwd_hash, salt, created_at)
+               VALUES (?,?,?,?,?,?)""",
+            (username, nickname, phone, hash_password(password, salt), salt,
+             datetime.now().isoformat(timespec="seconds")),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        return row_to_dict(row)
+    finally:
+        conn.close()
+
+
+def get_user_by_username(username: str):
+    conn = connect()
+    try:
+        row = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        return row_to_dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def create_session(user_id: int) -> str:
+    token = secrets.token_hex(16)
+    conn = connect()
+    try:
+        conn.execute(
+            "INSERT INTO sessions (token, user_id, created_at) VALUES (?,?,?)",
+            (token, user_id, datetime.now().isoformat(timespec="seconds")),
+        )
+        conn.commit()
+        return token
+    finally:
+        conn.close()
+
+
+def user_by_token(token: str):
+    if not token:
+        return None
+    conn = connect()
+    try:
+        row = conn.execute(
+            """SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
+               WHERE s.token = ?""",
+            (token,),
+        ).fetchone()
+        return row_to_dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def delete_session(token: str) -> None:
+    conn = connect()
+    try:
+        conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
+        conn.commit()
     finally:
         conn.close()

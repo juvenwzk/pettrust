@@ -2,8 +2,8 @@
 
 > 课程项目《Web 开发技术项目设计》(J1602092) —— 宠物专车托运 / 家庭寄养 / 上门喂养 / 健康档案 / 门到门接送 / 托付保障
 
-单文件前端 + Python 后端，**双击 `一键启动.bat` 即跑**，不依赖 MySQL 与 Node 环境。
-视觉参考 [chongbida.com](https://www.chongbida.com/)：深色导航 + 橙色主色 + 全宽轮播 + 六宫格服务卡 + 最新订单 + 多栏页脚。
+**Vue 2.7 + Vue Router 3 + jQuery 3 + FastAPI + SQLite**，无构建步骤，双击 `一键启动.bat` 即跑，不依赖 Node、MySQL、npm。
+视觉参考 [chongbida.com](https://www.chongbida.com/)：深色导航 + 橙色主色 + 全宽轮播 + 六宫格服务卡 + 最新订单表 + 多栏页脚。
 
 ## 一键启动
 
@@ -12,6 +12,7 @@
 - 页面：<http://127.0.0.1:8000/>　接口文档：<http://127.0.0.1:8000/docs>
 - 停止：关闭标题为「宠信 PetTrust 官网后端」的窗口
 - 端口 8000 被占用会自动换 8001~8005；已有本服务在跑则直接复用
+- 演示账号：`kangcode` / `pt123456`（也可在 `/register` 自助注册）
 
 手动方式：
 
@@ -25,32 +26,51 @@ python -m uvicorn app:app --reload --port 8000
 
 ```
 pettrust/
-├─ 一键启动.bat        # 起后端 + 开浏览器
-├─ index.html          # 前端：8 个 hash 视图，内联 CSS/JS，数据全部走接口
+├─ 一键启动.bat          # 起后端 + 开浏览器
+├─ index.html            # 应用外壳：<pt-header> + <router-view> + <pt-footer>
+├─ static/
+│  ├─ css/main.css       # 全站样式（企业风、响应式、动画）
+│  └─ js/
+│     ├─ data.js         # 图标、服务项目、城市里程、状态机、演示订单
+│     ├─ util.js         # 金额/里程/脱敏/校验正则/接口数据映射
+│     ├─ api.js          # jQuery.ajax 封装：请求、token、401 处理
+│     ├─ components.js   # 顶栏/页脚/页头/服务卡/状态徽章/计数器/订单行/报价面板
+│     ├─ views/          # 10 个路由视图组件
+│     ├─ router.js       # 路由表（11 条 + 404）与标题切换
+│     └─ app.js          # 全局总线、登录态、共享状态、v-reveal、启动引导
 ├─ backend/
-│  ├─ app.py           # FastAPI：11 个接口、参数校验、CORS、静态托管
-│  ├─ db.py            # sqlite3：建表、种子、订单/留言读写
-│  ├─ pricing.py       # 报价规则（与前端同公式，服务端为准）
-│  ├─ seed_data.py     # 城市里程、服务项目、订单状态机、12 条演示订单
-│  └─ petturst.db      # 运行时生成，删除即重置
-└─ docs/               # 启动指南 / 技术方案与接口 / 验收对照 / 开发记录
+│  ├─ app.py             # FastAPI：18 个接口、Pydantic 校验、CORS、/static 托管
+│  ├─ db.py              # sqlite3：订单/留言/用户/会话四张表
+│  ├─ pricing.py         # 报价规则（服务端为准，前端有同公式兜底）
+│  ├─ seed_data.py       # 城市里程、服务项目、状态机、12 条演示订单
+│  └─ petturst.db        # 运行时生成，删除即重置
+└─ docs/                 # 启动指南 / 技术方案 / 验收对照 / 开发记录 / 期末设计报告
 ```
 
-## 功能
+## 路由视图（11 条）
 
-| 视图 | 内容 |
-| --- | --- |
-| 首页 | 全宽轮播、四项查询条、六宫格服务卡、最新订单、7×24 联系条 |
-| 关于 / 服务 / 联系我们 | 团队、6 项服务详情（锚点跳转）、留言表单 |
-| 价格查询 | 选服务/城市/体重/天数即时出价，明细来自 `POST /api/quote` |
-| 立即预约 | 8 字段表单 + 正则校验，提交落库生成 `PT...` 单号 |
-| 托付记录 / 记录详情 | 按服务与关键词筛选、5 个交接节点时间线 |
+| 路径 | 视图 | 内容 |
+| --- | --- | --- |
+| `/` | 首页 | 轮播、快捷查询、六宫格服务卡、数据统计计数、五步流程、最新订单、实景图、评价 |
+| `/about` | 关于宠信 | 品牌故事、三条承诺、团队与资质 |
+| `/services` `/services/:key` | 服务项目 | 六项服务详情，按 `:key` 平滑定位并高亮 |
+| `/price` | 价格查询 | 服务联动表单 + 即时报价明细（`POST /api/quote`，失败回退本地公式） |
+| `/order` | 在线预约 | 10 字段表单、正则校验、提交落库、成功回执（脱敏手机号 + PT 单号） |
+| `/records` | 托付记录 | 服务与关键词筛选、状态统计标签、**删除**（登录且手机号一致） |
+| `/record/:id` | 托付详情 | 字段明细 + 五节点时间线 + **推进状态** + 删除 |
+| `/contact` | 联系我们 | 四个联系方式卡、示意地图、留言表单（落库）、FAQ |
+| `/login` `/register` | 登录 / 注册 | 正则校验、密码显隐、注册后自动登录、token 存 localStorage |
+| `*` | 404 | 兜底页 |
 
-## 接口
+## 接口（18 个）
 
 `GET /api/health`、`/api/bootstrap`、`/api/services`、`/api/cities`、`/api/orders`、`/api/orders/{id}`、`/api/stats`
-`POST /api/quote`、`/api/orders`、`/api/messages`
-`PATCH /api/orders/{id}/status`（状态机：已预约 → 已接宠 →（运输中 | 寄养中）→ 已送达 → 已完成，跳级返回 409）
+`POST /api/quote`、`/api/orders`、`/api/messages`、`/api/auth/register`、`/api/auth/login`、`/api/auth/logout`
+`GET /api/auth/me`　`PATCH /api/orders/{id}/status`　`DELETE /api/orders/{id}`
+
+- 状态机：已预约 → 已接宠 →（运输中 | 寄养中）→ 已送达 → 已完成，跳级返回 `409`
+- 删除需 `Authorization: Bearer <token>`，且订单 `phone` 与账号手机号一致，否则 `403`
+- 账号密码以「随机盐 + SHA-256」存 SQLite，登录返回 32 位 token
 
 详见 [docs/01-技术方案与接口.md](docs/01-技术方案与接口.md)。
 
@@ -60,15 +80,12 @@ pettrust/
 | --- | --- |
 | [docs/00-启动与运行指南.md](docs/00-启动与运行指南.md) | 启动、演示动线、排错 |
 | [docs/01-技术方案与接口.md](docs/01-技术方案与接口.md) | 架构、数据表、接口、报价与校验规则 |
-| [docs/02-验收对照-课程评分要求.md](docs/02-验收对照-课程评分要求.md) | **对照两份课程要求文档逐项核验 + 缺口整改清单** |
+| [docs/02-验收对照-课程评分要求.md](docs/02-验收对照-课程评分要求.md) | **对照两份课程要求文档逐项核验** |
 | [docs/03-开发记录-2026-12-17-重构.md](docs/03-开发记录-2026-12-17-重构.md) | 重构过程与踩坑记录 |
-
-## 已知缺口（自查结论）
-
-课程要求「必须使用 Vue.js 或当前流行的前端框架」，并明确 jQuery + Vue 组件/路由（评分标准课程目标 2，占 40 分）。
-当前版本是原生 JS 实现，这一条**尚未满足**，逐项差距与整改方案见 `docs/02-验收对照-课程评分要求.md` 第五节。
+| [docs/04-期末设计报告.md](docs/04-期末设计报告.md) | 需求分析、系统设计、实现要点、测试、分工 |
 
 ## 旧版说明
 
-2026-12-17 之前是 Vue 2 + FastAPI + MySQL 的「上门托管平台」版本，源码已在本次重构中移除，
-文档归档在 `docs/archive-旧版Vue方案/`，代码可从历史 commit `91823b3` 取回：`git checkout 91823b3 -- client server`。
+2026-12-17 之前是 Vue 2 + Vite + FastAPI + MySQL 的「上门托管平台」版本（15 路由 / 12 组件 / 6 张表），
+源码已在重构中移除，文档归档在 `docs/archive-旧版Vue方案/`，代码可从历史 commit `91823b3` 取回：
+`git checkout 91823b3 -- client server`
