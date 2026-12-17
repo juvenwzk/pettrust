@@ -8,17 +8,12 @@ Vue.component('pt-header', {
     return {
       navOpen: false,
       subOpen: false,
-      solid: false,
       auth: { user: PT.API.user, token: PT.API.token },
       services: SERVICES
     };
   },
-  computed: {
-    /* 首页把顶栏变成悬浮胶囊，其余页面保留深色吸顶栏 */
-    heroMode: function () { return this.$route.path === '/'; }
-  },
   template: `
-  <header class="site-header" :class="{'is-hero': heroMode, 'is-solid': solid}">
+  <header class="site-header">
     <div class="container nav-wrap">
       <router-link class="brand" to="/" aria-label="宠信 PetTrust 首页">
         <span class="brand-mark">
@@ -68,10 +63,10 @@ Vue.component('pt-header', {
         </div>
         <div class="nav-user" v-else>
           <router-link class="btn btn--ghost-line btn--sm" to="/login">登录</router-link>
-          <router-link class="btn btn--primary btn--sm nav-register" to="/register">注册</router-link>
+          <router-link class="btn btn--line btn--sm" to="/register">注册</router-link>
         </div>
 
-        <router-link class="hero-cta" to="/order">立即预约</router-link>
+        <router-link class="nav-cta" to="/order">立即预约</router-link>
 
         <button class="nav-toggle" aria-label="展开菜单" :aria-expanded="navOpen ? 'true' : 'false'"
                 @click="navOpen = !navOpen">
@@ -83,25 +78,16 @@ Vue.component('pt-header', {
   created: function () {
     PT.bus.$on('auth-changed', this.syncAuth);
   },
-  mounted: function () {
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    this.onScroll();
-  },
   beforeDestroy: function () {
     PT.bus.$off('auth-changed', this.syncAuth);
-    window.removeEventListener('scroll', this.onScroll);
   },
   watch: {
     $route: function () {
       this.navOpen = false;
       this.subOpen = false;
-      this.onScroll();
     }
   },
   methods: {
-    onScroll: function () {
-      this.solid = this.heroMode && window.scrollY > 40;
-    },
     syncAuth: function () {
       this.auth = { user: PT.API.user || null, token: PT.API.token };
     },

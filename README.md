@@ -29,7 +29,8 @@ pettrust/
 ├─ 一键启动.bat          # 起后端 + 开浏览器
 ├─ index.html            # 应用外壳：<pt-header> + <router-view> + <pt-footer>
 ├─ static/
-│  ├─ css/main.css       # 全站样式（企业风、响应式、动画）
+│  ├─ css/main.css       # 布局骨架与响应式
+│  ├─ css/brutal.css     # 新粗野主义设计层（厚描边 / 硬投影 / 方格纸 / 高饱和块面）
 │  └─ js/
 │     ├─ data.js         # 图标、服务项目、城市里程、状态机、演示订单
 │     ├─ util.js         # 金额/里程/脱敏/校验正则/接口数据映射

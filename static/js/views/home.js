@@ -5,7 +5,6 @@ var HomeView = {
   data: function () {
     return {
       heroShots: SLIDES.map(function (s) { return s.img; }),
-      heroVideo: '',
       bgIndex: 0,
       bgTimer: null,
       services: SERVICES,
@@ -30,38 +29,37 @@ var HomeView = {
   },
   template: `
   <div>
-    <!-- 全屏 Hero -->
-    <section class="hx">
-      <div class="hx-bg">
-        <video v-if="heroVideo" :src="heroVideo" autoplay loop muted playsinline></video>
-        <img v-for="(src, i) in heroShots" :key="i" :src="src" :class="{'is-on': i === bgIndex}" alt="" aria-hidden="true">
+    <!-- Hero -->
+    <section class="hr">
+      <div class="container hr-in">
+        <div class="hr-copy">
+          <span class="hr-kicker">46 城直营 · 328 家认证寄养家庭</span>
+          <h1>把宠物托付给<br><em>靠谱的人</em></h1>
+          <p>宠物专车托运、家庭式寄养、上门喂养与门到门接送。一次下单，行程、照片和健康档案都落在同一个订单里，随时可查。</p>
+          <div class="hr-actions">
+            <router-link class="btn btn--primary" to="/order">立即预约托付</router-link>
+            <router-link class="btn btn--line" to="/price">先算参考价</router-link>
+          </div>
+          <ul class="hr-chips">
+            <li class="chip">准点送达 98.6%</li>
+            <li class="chip chip--cyan">全程可视化</li>
+            <li class="chip chip--pink">一宠一档</li>
+          </ul>
+        </div>
+
+        <div class="hr-visual">
+          <figure class="hr-card">
+            <span class="hr-tape" aria-hidden="true"></span>
+            <div class="hr-shot">
+              <img v-for="(src, i) in heroShots" :key="i" :src="src"
+                   :class="{'is-on': i === bgIndex}" alt="宠物托运在途实拍">
+            </div>
+            <figcaption><b>在途实拍</b><span>PT-20261217-0042 · 广州 → 长沙</span></figcaption>
+          </figure>
+          <span class="hr-badge">已签收 ✓</span>
+          <span class="hr-note" aria-hidden="true">车厢 24℃ · 一宠一隔间</span>
+        </div>
       </div>
-
-      <div class="hx-inner">
-        <h1 class="hx-word hx-word--1">托付</h1>
-        <h1 class="hx-word hx-word--2">每一程</h1>
-        <h1 class="hx-word hx-word--3">都安心</h1>
-
-        <p class="hx-desc">宠物托运、上门喂养与家庭寄养，全程一次交接，行程、照片与健康档案都在同一个订单里。</p>
-
-        <div class="hx-stat hx-stat--tr">
-          <em class="hx-line hx-line--up" aria-hidden="true"></em>
-          <div class="hx-num hx-num--right"><b>+12.8万</b><span>累计完成托付</span></div>
-        </div>
-
-        <div class="hx-stat hx-stat--bl">
-          <div class="hx-num"><b>+46</b><span>座城市在服务</span></div>
-          <em class="hx-line hx-line--down" aria-hidden="true"></em>
-        </div>
-
-        <div class="hx-stat hx-stat--br">
-          <em class="hx-line hx-line--down" aria-hidden="true"></em>
-          <div class="hx-num hx-num--right"><b>+320</b><span>家认证寄养家庭</span></div>
-        </div>
-      </div>
-
-      <div class="hx-fade" aria-hidden="true"></div>
-      <button class="hx-scroll" type="button" @click="scrollNext">向下查看服务 ↓</button>
     </section>
 
     <!-- 快捷查询 -->
@@ -219,22 +217,17 @@ var HomeView = {
   mounted: function () { this.startBg(); },
   beforeDestroy: function () { this.stopBg(); },
   methods: {
-    /* 三张实景图轮换，1.6s 淡入；填入 heroVideo 后视频接管背景 */
+    /* 首屏实拍图轮换，1.2s 淡入 */
     startBg: function () {
       var self = this;
       this.stopBg();
-      if (this.heroVideo || this.heroShots.length < 2) return;
+      if (this.heroShots.length < 2) return;
       this.bgTimer = setInterval(function () {
         self.bgIndex = (self.bgIndex + 1) % self.heroShots.length;
       }, 5200);
     },
     stopBg: function () {
       if (this.bgTimer) { clearInterval(this.bgTimer); this.bgTimer = null; }
-    },
-    scrollNext: function () {
-      var el = this.$el.querySelector('.quick') || this.$el.querySelector('.section');
-      if (!el) return;
-      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
     },
     quickQuote: function () {
       this.$router.push({
