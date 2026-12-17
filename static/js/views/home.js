@@ -12,11 +12,57 @@ var HomeView = {
       reviews: REVIEWS,
       quick: { service: 'ride', from: '广州', to: '长沙', weight: 0 },
       cities: CITY_LIST,
-      weights: WEIGHT_LABEL
+      weights: WEIGHT_LABEL,
+      map: window.CNMAP || { w: 1000, h: 1000, land: '', dash: '', cities: [], labels: [] },
+      mapZoom: 1
     };
   },
   computed: {
     records: function () { return PT.store.records.slice(0, 8); },
+    /* 地图点位：圆点按托付量缩放，只给量级最大的几个点挂标签，避免珠三角糊成一团 */
+    mapCities: function () {
+      var LABELED = { '北京': 1, '上海': 1, '武汉': 1, '成都': 1, '西安': 1, '大湾区': 1 };
+      /* 标签摆放：side 决定左右，dy 决定上下（负数在上）；珠三角点密集，大湾区标签改放右下 */
+      var CFG = {
+        '北京': { side: 'r', dy: -50 },
+        '上海': { side: 'r', dy: -58 },
+        '杭州': { side: 'r', dy: -44 },
+        '成都': { side: 'l', dy: -44 },
+        '西安': { side: 'l', dy: -44 },
+        '武汉': { side: 'l', dy: -44 },
+        '长沙': { side: 'l', dy: -50 },
+        '厦门': { side: 'r', dy: -44 },
+        '汕头': { side: 'r', dy: -44 },
+        '大湾区': { side: 'r', dy: 28 }
+      };
+      return (this.map.cities || []).map(function (c) {
+        var cfg = CFG[c.n] || { side: c.s || 'r', dy: -44 };
+        var vText = c.v >= 10000 ? (c.v / 10000).toFixed(1) + ' 万' : c.v.toLocaleString('zh-CN');
+        var label = c.n + ' ' + vText;
+        var bw = label.length * 16 + 14;
+        var bx = cfg.side === 'l' ? c.x - 20 - bw : c.x + 20;
+        var ly = c.y + cfg.dy;
+        return {
+          n: c.n, x: c.x, y: c.y, v: c.v, vText: vText, label: label,
+          r: Math.min(18, 8 + Math.sqrt(c.v / 620)),
+          bw: bw, bx: bx, ly: ly,
+          lx: cfg.side === 'l' ? bx + bw : bx,
+          ly2: cfg.dy < 0 ? ly + 26 : ly,
+          showLabel: !!LABELED[c.n]
+        };
+      });
+    },
+    rankCities: function () {
+      var list = (this.map.cities || []).slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 5);
+      var max = list.length ? list[0].v : 1;
+      return list.map(function (c) {
+        return {
+          n: c.n,
+          v: c.v,
+          pct: Math.max(6, Math.round(c.v / max * 100))
+        };
+      });
+    },
     stats: function () {
       var s = PT.store.stats;
       return [
@@ -108,6 +154,91 @@ var HomeView = {
         <div class="stat" v-for="(s, i) in stats" :key="i" v-reveal>
           <b><pt-count :to="s.to" :decimal="s.decimal"></pt-count><span>{{ s.suffix }}</span></b>
           <span>{{ s.label }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务成果地图 -->
+    <section class="section map-section">
+      <div class="container">
+        <div class="sec-head" v-reveal>
+          <h2>服务成果地图</h2>
+          <p>从广州出发，托付已经铺到 46 座城市。下面是按累计完成托付量排布的分布图，圆点越大，说明那片区域跑得越多。</p>
+        </div>
+
+        <div class="map-grid" v-reveal>
+          <div class="map-side">
+            <div class="map-kpis">
+              <div class="map-kpi"><b>46</b><span>座城市在服务</span></div>
+              <div class="map-kpi"><b>21</b><span>个省级行政区</span></div>
+              <div class="map-kpi"><b>12.86 万</b><span>累计完成托付</span></div>
+            </div>
+
+            <ol class="map-rank">
+              <li v-for="(c, i) in rankCities" :key="c.n">
+                <span class="rk">{{ i + 1 }}</span>
+                <span class="nm">{{ c.n }}</span>
+                <span class="bar"><i :style="{width: c.pct + '%'}"></i></span>
+                <span class="num">{{ c.v >= 10000 ? (c.v / 10000).toFixed(1) + ' 万' : c.v }}</span>
+              </li>
+            </ol>
+
+            <p class="map-note">
+              底图：阿里 DataV.GeoAtlas 行政区划数据，含台湾省、香港／澳门特别行政区、南海诸岛及南海断续线；
+              按 1:4000 万比例尺简化绘制。本图为课程演示示意，不作测绘、出版或行政界线依据。
+            </p>
+          </div>
+
+          <figure class="map-card">
+            <div class="map-tools">
+              <button type="button" aria-label="放大"
+                      @click="mapZoom = Math.min(2.4, Math.round((mapZoom + 0.3) * 10) / 10)">+</button>
+              <button type="button" aria-label="缩小"
+                      @click="mapZoom = Math.max(1, Math.round((mapZoom - 0.3) * 10) / 10)">−</button>
+            </div>
+            <button class="map-reset" type="button" @click="mapZoom = 1">复位</button>
+
+            <div class="map-canvas">
+              <svg :viewBox="'0 0 ' + map.w + ' ' + map.h" :style="{transform: 'scale(' + mapZoom + ')'}"
+                   role="img" aria-label="宠信 PetTrust 服务覆盖中国地图，含台湾省、港澳与南海诸岛">
+                <defs>
+                  <pattern id="mapGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+                    <path d="M44 0H0v44" fill="none" stroke="rgba(17,17,17,.15)" stroke-width="1.4"></path>
+                  </pattern>
+                  <clipPath id="mapLandClip"><path :d="map.land"></path></clipPath>
+                </defs>
+                <rect :width="map.w" :height="map.h" fill="#8ad7f5"></rect>
+                <rect :width="map.w" :height="map.h" fill="url(#mapGrid)"></rect>
+                <path :d="map.land" fill="#f8e6cc" stroke="#111" stroke-width="3" stroke-linejoin="round"></path>
+                <g clip-path="url(#mapLandClip)">
+                  <rect :width="map.w" :height="map.h" fill="url(#mapGrid)"></rect>
+                </g>
+                <path :d="map.dash" fill="#111" stroke="#111" stroke-width="1.5" stroke-linejoin="round"></path>
+                <text v-for="l in map.labels" :key="l.t" :x="l.x" :y="l.y" :text-anchor="l.a || 'middle'" class="map-sea-label">{{ l.t }}</text>
+
+                <g v-for="c in mapCities" :key="c.n" class="map-pin">
+                  <title>{{ c.n }} · 累计 {{ c.vText }} 单</title>
+                  <circle :cx="c.x" :cy="c.y" :r="c.r + 4.6" fill="#111"></circle>
+                  <circle :cx="c.x" :cy="c.y" :r="c.r" fill="#fff"></circle>
+                  <circle :cx="c.x" :cy="c.y" :r="c.r * 0.42" fill="#ffd84d"></circle>
+                  <g v-if="c.showLabel">
+                    <line :x1="c.x" :y1="c.y + (c.ly < c.y ? -c.r - 2 : c.r + 2)" :x2="c.lx" :y2="c.ly2"
+                          stroke="#111" stroke-width="2.2"></line>
+                    <rect :x="c.bx" :y="c.ly" :width="c.bw" height="26" rx="4"
+                          fill="#ffd84d" stroke="#111" stroke-width="2.6"></rect>
+                    <text :x="c.bx + 9" :y="c.ly + 19" font-size="16.5" font-weight="700" fill="#111">{{ c.label }}</text>
+                  </g>
+                </g>
+
+                <text :x="map.w - 12" :y="map.h - 12" text-anchor="end" class="map-scale">示意 · 非测绘用途</text>
+              </svg>
+            </div>
+
+            <figcaption>
+              <b>累计托付分布</b>
+              <span>圆点大小 = 该区域累计完成托付量，可用左上角 +/− 放大查看</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -243,6 +243,72 @@ a{color:inherit}
 .svc-more{color:#111;font-weight:700;border-bottom:2.5px solid var(--yellow);padding-bottom:1px}
 .svc-card:hover .svc-more{background:var(--yellow)}
 
+/* ---------------- 服务成果地图 ---------------- */
+.map-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:26px;align-items:start}
+.map-side{display:grid;gap:16px}
+.map-kpis{display:grid;gap:12px}
+.map-kpi{
+  display:flex;align-items:baseline;gap:12px;background:#fff;
+  border:2.5px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);
+  padding:12px 18px;
+}
+.map-kpi b{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.map-kpi span{font-size:12.5px;color:#3d3d3d;letter-spacing:.06em}
+.map-rank{
+  background:#fff;border:2.5px solid var(--ink);border-radius:10px;
+  box-shadow:4px 4px 0 var(--ink);padding:16px 18px;display:grid;gap:11px;
+}
+.map-rank li{display:grid;grid-template-columns:22px 62px 1fr auto;align-items:center;gap:10px;font-size:13px}
+.map-rank .rk{
+  width:20px;height:20px;display:grid;place-items:center;background:var(--yellow);
+  border:2px solid var(--ink);border-radius:4px;font-size:11px;font-weight:700;
+}
+.map-rank .nm{font-weight:600;color:#111;white-space:nowrap}
+.map-rank .bar{height:11px;background:#efece2;border:1.8px solid var(--ink);border-radius:3px;overflow:hidden}
+.map-rank .bar i{display:block;height:100%;background:var(--cyan);border-right:1.8px solid var(--ink)}
+.map-rank li:first-child .bar i{background:var(--yellow)}
+.map-rank .num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.map-note{font-size:11.5px;line-height:1.85;color:#4a4a4a;margin:0}
+
+.map-card{
+  position:relative;margin:0;background:#fff;border:3px solid var(--ink);
+  border-radius:12px;box-shadow:8px 8px 0 var(--ink);padding:12px;
+}
+.map-canvas{
+  position:relative;overflow:hidden;border:2.5px solid var(--ink);
+  border-radius:8px;background:var(--cyan);
+}
+.map-canvas svg{
+  display:block;width:100%;height:auto;transform-origin:50% 50%;
+  transition:transform .28s ease;
+}
+.map-tools{position:absolute;left:24px;top:24px;display:grid;gap:8px;z-index:3}
+.map-tools button{
+  width:34px;height:34px;display:grid;place-items:center;
+  background:var(--ink);color:#fff;border:2.5px solid var(--ink);border-radius:7px;
+  box-shadow:3px 3px 0 rgba(17,17,17,.32);font-size:18px;font-weight:700;line-height:1;
+  transition:background .14s ease,color .14s ease;
+}
+.map-tools button:hover{background:#fff;color:#111}
+.map-reset{
+  position:absolute;right:24px;top:24px;z-index:3;background:#fff;color:#111;
+  border:2.5px solid var(--ink);border-radius:7px;box-shadow:3px 3px 0 var(--ink);
+  font-size:12px;font-weight:700;padding:7px 12px;font-family:inherit;letter-spacing:.06em;
+}
+.map-reset:hover{background:var(--yellow)}
+.map-sea-label{
+  font-size:19px;letter-spacing:.26em;fill:rgba(17,17,17,.55);
+  text-anchor:middle;font-weight:500;
+}
+.map-scale{font-size:15px;letter-spacing:.08em;fill:rgba(17,17,17,.6)}
+.map-card figcaption{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:10px;padding:8px 12px;background:var(--ink);color:#fff;
+  border-radius:6px;font-size:12px;
+}
+.map-card figcaption b{color:var(--yellow);letter-spacing:.14em;font-size:12px}
+.map-card figcaption span{color:rgba(255,255,255,.85)}
+
 /* ---------------- 数据带 ---------------- */
 .stats{
   background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
@@ -500,6 +566,9 @@ input:focus,select:focus,textarea:focus{
 }
 @media (max-width:1080px){
   .hr-in{grid-template-columns:1fr;gap:36px}
+  .map-grid{grid-template-columns:1fr;gap:22px}
+  .map-card{order:-1}
+  .map-kpis{grid-template-columns:1fr 1fr 1fr}
   .hr-shot{height:300px}
   .stat b{font-size:34px}
 }
@@ -536,6 +605,17 @@ input:focus,select:focus,textarea:focus{
   .site-footer{padding-top:40px}
 }
 @media (max-width:700px){
+  .map-kpis{grid-template-columns:1fr}
+  .map-kpi{padding:10px 14px}
+  .map-kpi b{font-size:26px}
+  .map-kpi span{font-size:12px}
+  .map-card{padding:9px}
+  .map-tools{left:16px;top:16px}
+  .map-reset{right:16px;top:16px}
+  .map-card figcaption{flex-direction:column;align-items:flex-start;gap:4px}
+  .map-card figcaption b{white-space:nowrap}
+  .map-card figcaption span{font-size:11.5px;line-height:1.6}
+  .map-note{font-size:11px}
   .nav-cta{display:none}
   .nav-user .btn--line{display:none}
   .brand-text em{display:none}

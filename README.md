@@ -33,6 +33,7 @@ pettrust/
 │  ├─ css/brutal.css     # 新粗野主义设计层（厚描边 / 硬投影 / 方格纸 / 高饱和块面）
 │  └─ js/
 │     ├─ data.js         # 图标、服务项目、城市里程、状态机、演示订单
+│     ├─ china_map.js    # 中国地图底图路径数据（scripts/gen_china_map.py 生成）
 │     ├─ util.js         # 金额/里程/脱敏/校验正则/接口数据映射
 │     ├─ api.js          # jQuery.ajax 封装：请求、token、401 处理
 │     ├─ components.js   # 顶栏/页脚/页头/服务卡/状态徽章/计数器/订单行/报价面板
@@ -45,6 +46,8 @@ pettrust/
 │  ├─ pricing.py         # 报价规则（服务端为准，前端有同公式兜底）
 │  ├─ seed_data.py       # 城市里程、服务项目、状态机、12 条演示订单
 │  └─ petturst.db        # 运行时生成，删除即重置
+├─ scripts/
+│  └─ gen_china_map.py   # 生成首页中国地图底图（DataV.GeoAtlas → 投影/简化 → static/js/china_map.js）
 └─ docs/                 # 启动指南 / 技术方案 / 验收对照 / 开发记录 / 期末设计报告
 ```
 
