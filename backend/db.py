@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS orders (
     id           TEXT PRIMARY KEY,
     owner        TEXT NOT NULL,
     phone        TEXT NOT NULL,
+    user_id      INTEGER,
     service_key  TEXT NOT NULL,
     service_name TEXT NOT NULL,
     pet_type     TEXT NOT NULL,
@@ -75,6 +76,10 @@ def init_db() -> None:
     conn = connect()
     try:
         conn.executescript(SCHEMA)
+        # 兼容旧库：已有 petturst.db 缺少 orders.user_id 时补列（订单归属账号）
+        cols = [r["name"] for r in conn.execute("PRAGMA table_info(orders)").fetchall()]
+        if "user_id" not in cols:
+            conn.execute("ALTER TABLE orders ADD COLUMN user_id INTEGER")
         count = conn.execute("SELECT COUNT(*) AS c FROM orders").fetchone()["c"]
         if count == 0:
             conn.executemany(
@@ -164,11 +169,12 @@ def create_order(data: dict) -> dict:
     try:
         conn.execute(
             """INSERT INTO orders
-               (id, owner, phone, service_key, service_name, pet_type, breed, weight,
+               (id, owner, phone, user_id, service_key, service_name, pet_type, breed, weight,
                 from_city, to_city, date, status, price, vaccine, note, created_at)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,'已预约',?,?,?,?)""",
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'已预约',?,?,?,?)""",
             (
-                order_id, data["owner"], data["phone"], data["service_key"], data["service_name"],
+                order_id, data["owner"], data["phone"], data.get("user_id"),
+                data["service_key"], data["service_name"],
                 data["pet_type"], data["breed"], data["weight"], data["from_city"], data["to_city"],
                 data["date"], data["price"], data.get("vaccine", ""), data.get("note", ""), now,
             ),

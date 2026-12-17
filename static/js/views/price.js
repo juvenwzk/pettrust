@@ -15,6 +15,7 @@ var PriceView = {
     };
   },
   computed: {
+    user: function () { return PT.auth.user; },
     show: function () {
       var s = this.form.service;
       return {
@@ -42,7 +43,7 @@ var PriceView = {
           <div class="form-grid">
             <div class="field col-2">
               <label>服务类型</label>
-              <select v-model="form.service" @change="compute">
+              <select v-model="form.service" @change="recompute">
                 <option value="ride">宠物专车托运</option>
                 <option value="foster">家庭式寄养</option>
                 <option value="feed">上门喂养</option>
@@ -53,32 +54,32 @@ var PriceView = {
             </div>
             <div class="field" v-show="show.cityFrom">
               <label>出发 / 所在城市</label>
-              <select v-model="form.from" @change="compute">
+              <select v-model="form.from" @change="recompute">
                 <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
               </select>
             </div>
             <div class="field" v-show="show.cityTo">
               <label>目的城市</label>
-              <select v-model="form.to" @change="compute">
+              <select v-model="form.to" @change="recompute">
                 <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
               </select>
             </div>
             <div class="field" v-show="show.weight">
               <label>宠物体重</label>
-              <select v-model.number="form.weight" @change="compute">
+              <select v-model.number="form.weight" @change="recompute">
                 <option v-for="(w, i) in weights" :key="i" :value="i">{{ w }}</option>
               </select>
             </div>
             <div class="field" v-show="show.urgent">
               <label>时效要求</label>
-              <select v-model="form.urgent" @change="compute">
+              <select v-model="form.urgent" @change="recompute">
                 <option :value="false">标准（次日内发车）</option>
                 <option :value="true">加急（当日发车）</option>
               </select>
             </div>
             <div class="field" v-show="show.tier">
               <label>寄养标准</label>
-              <select v-model.number="form.tier" @change="compute">
+              <select v-model.number="form.tier" @change="recompute">
                 <option :value="78">标准家庭 78 元/天</option>
                 <option :value="108">优选家庭 108 元/天</option>
                 <option :value="158">豪华独栋 158 元/天</option>
@@ -86,15 +87,15 @@ var PriceView = {
             </div>
             <div class="field" v-show="show.days">
               <label>寄养天数</label>
-              <input type="number" min="1" max="90" v-model.number="form.days" @input="compute">
+              <input type="number" min="1" max="90" v-model.number="form.days" @input="recompute">
             </div>
             <div class="field" v-show="show.times">
               <label>上门次数</label>
-              <input type="number" min="1" max="60" v-model.number="form.times" @input="compute">
+              <input type="number" min="1" max="60" v-model.number="form.times" @input="recompute">
             </div>
             <div class="field" v-show="show.petType">
               <label>宠物类型</label>
-              <select v-model="form.petType" @change="compute">
+              <select v-model="form.petType" @change="recompute">
                 <option value="dog">犬</option>
                 <option value="cat">猫（寄养价 85 折）</option>
                 <option value="other">其他</option>
@@ -102,14 +103,18 @@ var PriceView = {
             </div>
           </div>
           <div class="form-actions">
-            <button class="btn btn--primary" @click="compute">计算参考价</button>
-            <router-link class="btn btn--line" to="/order">直接预约</router-link>
+            <button class="btn btn--primary" @click="onCalc">计算参考价</button>
+            <button class="btn btn--line" type="button" @click="goOrder">直接预约</button>
           </div>
           <p class="hint" style="margin-top:16px">说明：里程按城市间公路里程估算，多宠物同行第二只起按 70% 计价；夜间 22:00-06:00 接宠加收 80 元。</p>
+          <p class="hint" style="margin-top:8px" v-if="!user">
+            当前未登录：点击「计算参考价」或「直接预约」会先跳转登录页，登录后自动回到本页。
+          </p>
         </div>
 
         <div class="panel panel--dark">
-          <pt-quote-panel :result="result" :loading="loading" :days="daysForHead"></pt-quote-panel>
+          <p class="calc-empty" v-if="!user">登录后可查看费用明细与参考总价。</p>
+          <pt-quote-panel v-else :result="result" :loading="loading" :days="daysForHead"></pt-quote-panel>
         </div>
       </div>
     </section>
@@ -120,9 +125,22 @@ var PriceView = {
     if (q.from) this.form.from = q.from;
     if (q.to) this.form.to = q.to;
     if (q.weight !== undefined) this.form.weight = Number(q.weight) || 0;
-    this.compute();
+    if (this.user) this.compute();
   },
   methods: {
+    /* 未登录：拦下并跳登录（redirect 回本页） */
+    onCalc: function () {
+      if (!PT.requireLogin(this, '/price', '计算参考价')) return;
+      this.compute();
+    },
+    goOrder: function () {
+      if (!PT.requireLogin(this, '/order', '预约下单')) return;
+      this.$router.push('/order');
+    },
+    /* 表单变更时静默重算：未登录不弹提示，也不跳转 */
+    recompute: function () {
+      if (this.user) this.compute();
+    },
     payload: function () {
       return {
         service: this.form.service,
@@ -138,6 +156,7 @@ var PriceView = {
     },
 
     compute: function () {
+      if (!PT.auth.user) return;
       var self = this;
       var payload = this.payload();
       if (!PT.API.available) { this.result = this.localQuote(payload); return; }

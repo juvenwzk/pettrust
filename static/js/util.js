@@ -45,6 +45,15 @@ PT.valid = {
   agree: function (v) { return !!v; }
 };
 
+/* 中文服务名 → 服务键；接口返回 service_key 时优先用它 */
+PT.serviceKeyOf = function (name, key) {
+  if (key) return key;
+  for (var i = 0; i < SERVICES.length; i++) {
+    if (SERVICES[i].name === name) return SERVICES[i].key;
+  }
+  return '';
+};
+
 PT.serverOrderToRecord = function (o) {
   return {
     id: o.id,
@@ -52,6 +61,7 @@ PT.serverOrderToRecord = function (o) {
     weight: o.weight,
     from: o.from_city,
     to: o.to_city,
+    serviceKey: PT.serviceKeyOf(o.service_name, o.service_key),
     service: o.service_name,
     date: o.date,
     status: o.status,
@@ -64,6 +74,17 @@ PT.serverOrderToRecord = function (o) {
     timeline: o.timeline,
     nextStatus: o.next_status || []
   };
+};
+
+/* =========================================================
+   登录校验：未登录时提示并带 redirect 跳登录页
+   用法：if (!PT.requireLogin(this, '/price', '计算参考价')) return;
+   ========================================================= */
+PT.requireLogin = function (vm, redirect, action) {
+  if (PT.auth.user) return true;
+  PT.toast('请先登录后再' + (action || '继续操作'));
+  vm.$router.push({ path: '/login', query: { redirect: redirect || vm.$route.path } });
+  return false;
 };
 
 /* 状态 → 时间线节点下标 */

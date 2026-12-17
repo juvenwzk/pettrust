@@ -18,7 +18,8 @@ var RecordsView = {
       var f = this.filter;
       var kw = (f.keyword || '').toLowerCase().trim();
       return this.all.filter(function (r) {
-        if (f.service && r.serviceKey !== f.service) return false;
+        var key = r.serviceKey || PT.serviceKeyOf(r.service);
+        if (f.service && key !== f.service) return false;
         if (!kw) return true;
         return (r.id + ' ' + r.pet + ' ' + r.owner + ' ' + r.from + ' ' + r.to + ' ' + r.status)
           .toLowerCase().indexOf(kw) > -1;
@@ -28,7 +29,7 @@ var RecordsView = {
       var c = { all: this.all.length, way: 0, foster: 0, done: 0 };
       this.all.forEach(function (r) {
         if (r.status === '运输中' || r.status === '寄养中' || r.status === '已接宠') c.way++;
-        if (r.serviceKey === 'foster') c.foster++;
+        if ((r.serviceKey || PT.serviceKeyOf(r.service)) === 'foster') c.foster++;
         if (r.status === '已完成') c.done++;
       });
       return c;

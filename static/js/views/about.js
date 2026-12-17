@@ -29,7 +29,7 @@ var AboutView = {
           <div class="tagline">言而有信，宠有所托。<br>能写进协议的承诺，我们才敢说出口。</div>
         </div>
         <div v-reveal>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H63jbhCvGoqQsUxZ4blcecWbnkf"
+          <img src="/static/img/pets/about-hero.jpg"
                alt="寄养家庭主人与狗狗在客厅" loading="lazy">
         </div>
       </div>

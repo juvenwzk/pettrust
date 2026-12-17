@@ -95,7 +95,7 @@ var OrderView = {
             <button class="btn btn--line" type="button" @click="reset">重置</button>
             <span class="hint">
               <template v-if="user">已按账号「{{ user.nickname || user.username }}」填入联系人信息，提交后可在记录里删除。</template>
-              <template v-else>提交即表示同意《托付服务协议》与隐私条款（演示版不收集真实信息）。</template>
+              <template v-else>未登录：点击「提交预约」会先跳转登录，登录后自动回到本页并保留已填内容。</template>
             </span>
           </div>
         </form>
@@ -132,6 +132,15 @@ var OrderView = {
     if (this.user) {
       this.form.name = this.user.nickname || this.user.username || '';
       this.form.phone = this.user.phone || '';
+      /* 未登录时提交被拦下，登录回来后把草稿填回去 */
+      try {
+        var draft = sessionStorage.getItem('pt_order_draft');
+        if (draft) {
+          Object.assign(this.form, JSON.parse(draft));
+          sessionStorage.removeItem('pt_order_draft');
+          PT.toast('已恢复登录前填写的预约信息');
+        }
+      } catch (e) { /* 隐私模式等场景忽略 */ }
     }
   },
   methods: {
@@ -165,8 +174,11 @@ var OrderView = {
     },
     submit: function () {
       var self = this;
+      if (!PT.auth.user) {
+        try { sessionStorage.setItem('pt_order_draft', JSON.stringify(this.form)); } catch (e) {}
+      }
+      if (!PT.requireLogin(this, '/order', '提交预约')) return;
       if (!this.validate()) { PT.toast('请检查标红的必填项'); return; }
-
       var svc = SERVICES.filter(function (s) { return s.key === self.form.service; })[0] || SERVICES[0];
       var payload = {
         owner: this.form.name,
@@ -197,6 +209,7 @@ var OrderView = {
           id: 'PT' + this.form.date.replace(/-/g, '').slice(2) + seq,
           pet: this.form.breed, weight: Number(this.form.weight),
           from: this.form.from, to: this.form.to,
+          serviceKey: this.form.service,
           service: svc.name, date: this.form.date, status: '已预约',
           price: 0, owner: this.form.name, phone: this.form.phone,
           vaccine: this.form.vaccine, note: this.form.note || '无', nextStatus: ['已接宠']

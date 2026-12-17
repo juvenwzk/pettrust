@@ -209,14 +209,18 @@ def get_order(order_id: str):
     return with_timeline(order)
 
 
-@app.post("/api/orders", status_code=201, summary="提交预约（生成订单）")
-def post_order(payload: OrderIn):
+@app.post("/api/orders", status_code=201, summary="提交预约（生成订单，需登录）")
+def post_order(payload: OrderIn, user: dict = Depends(current_user)):  # noqa: B008
     if payload.date < date_cls.today().isoformat():
         raise HTTPException(status_code=422, detail="接宠日期不能早于今天")
     service = service_by_key(payload.service)
     data = payload.model_dump()
     data["service_key"] = payload.service
     data["service_name"] = service["name"]
+    # 归属固定取当前登录账号，避免前端随意改联系人/手机号冒名下单
+    data["owner"] = user["nickname"] or user["username"]
+    data["phone"] = user["phone"] or payload.phone
+    data["user_id"] = user["id"]
     data["price"] = estimate_price(payload.service, data)
     order = db.create_order(data)
     return with_timeline(order)
@@ -272,7 +276,9 @@ def delete_order(order_id: str, user: dict = Depends(current_user)):  # noqa: B0
     order = db.get_order(order_id)
     if not order:
         raise HTTPException(status_code=404, detail="订单不存在")
-    if str(order.get("phone", "")) != str(user.get("phone", "")):
+    mine = order.get("user_id") == user["id"]
+    same_phone = str(order.get("phone", "")) and str(order.get("phone")) == str(user.get("phone", ""))
+    if not (mine or same_phone):
         raise HTTPException(status_code=403, detail="只能删除自己名下（手机号一致）的订单")
     db.delete_order(order_id)
     return {"ok": True, "id": order_id, "message": f"订单 {order_id} 已删除"}

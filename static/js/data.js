@@ -72,17 +72,25 @@ var DEMO_RECORDS = [
   {id:'PT2612110042', pet:'萨摩耶', weight:25, from:'广州·白云', to:'杭州·西湖', service:'宠物专车托运', date:'2026-12-11', status:'已完成', price:1710}
 ];
 
+/* 演示数据只写了中文服务名，这里按 SERVICES 反查补上 serviceKey，
+   保证「筛选服务类型 / 寄养单计数」这两处逻辑与接口数据完全一致 */
+DEMO_RECORDS.forEach(function (r) {
+  for (var i = 0; i < SERVICES.length; i++) {
+    if (SERVICES[i].name === r.service) { r.serviceKey = SERVICES[i].key; break; }
+  }
+});
+
 /* 首页轮播 */
 var SLIDES = [
-  {img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QJyAbMflJozKxCxADpJclaHzn8k',
+  {img:'/static/img/pets/slide-1.jpg',
    tag:'宠物专车 · 全程空调', title:'给毛孩子一段|安心的旅程',
    text:'全程空调商务专车、专人跟车照看、GPS 全程可视，中途每两小时停车喂水查看。每一趟托付，都有照片和视频回执。',
    actions:[{label:'立即预约', to:'/order', primary:true}, {label:'查询参考价', to:'/price'}]},
-  {img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LPbhb6zMmolFKjxz4bjcmBXenLx',
+  {img:'/static/img/pets/slide-2.jpg',
    tag:'家庭寄养 · 一屋一宠', title:'出差、旅行|它也有人陪',
    text:'320+ 家经过面审与家访的认证寄养家庭，一屋只接一只宠物。每天两次照片视频日报，吃喝拉撒全部留痕。',
    actions:[{label:'了解寄养', to:'/services/foster', primary:true}, {label:'预约看家', to:'/order'}]},
-  {img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XVr5b9UJ4owpLvxPZcgcV7PNnce',
+  {img:'/static/img/pets/slide-3.jpg',
    tag:'上门喂养 · 持证喂养师', title:'猫留在家里|我们上门照顾',
    text:'喂养师持证上门：喂食换水、铲屎清洁、陪玩遛弯，全程录像上传。猫咪不必换环境，减少应激。',
    actions:[{label:'上门服务', to:'/services/feed', primary:true}, {label:'咨询客服', to:'/contact'}]}

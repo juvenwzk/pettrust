@@ -306,15 +306,15 @@ var HomeView = {
         </div>
         <div class="gal-grid">
           <figure class="gal" v-reveal>
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NTIhb3VxoovB1ZxS4FucBBeYnkb" alt="专车后排宠物安全垫上的两只小狗" loading="lazy">
+            <img src="/static/img/pets/ride-backseat.jpg" alt="专车后排宠物安全垫上的两只小狗" loading="lazy">
             <figcaption><b>专车后排 · 固定安全垫</b><span>一宠一隔间，全程空调 24℃</span></figcaption>
           </figure>
           <figure class="gal" v-reveal>
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ITg3biho5o6UdOxMPCac1W1lnze" alt="寄养家庭窗台上休息的猫咪" loading="lazy">
+            <img src="/static/img/pets/home-cat.jpg" alt="寄养家庭窗台上休息的猫咪" loading="lazy">
             <figcaption><b>寄养家庭 · 窗边晒太阳</b><span>猫咪单独房间，不与其他宠物混养</span></figcaption>
           </figure>
           <figure class="gal" v-reveal>
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H4T5bfTO3oaJKDxTfDBcbpfenid" alt="主人抱起柯基犬" loading="lazy">
+            <img src="/static/img/pets/grass-corgi.jpg" alt="主人抱起柯基犬" loading="lazy">
             <figcaption><b>送宠到家 · 当面交接</b><span>健康复核通过后签字，档案自动归档</span></figcaption>
           </figure>
         </div>
