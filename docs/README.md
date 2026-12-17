@@ -1,6 +1,6 @@
 # 文档索引
 
-当前实现是「Vue 2.7 组件化前端（11 路由 / 10 视图 / 8 组件）+ jQuery AJAX + FastAPI + SQLite」。
+当前实现是「Vue 2.7 组件化前端（11 路由 / 10 视图 / 8 组件）+ jQuery AJAX + Spring Boot 3.3 + MySQL 8」。
 旧版 Vue + MySQL 方案的文档整体归档在 `archive-旧版Vue方案/`，仅作开发痕迹保留，**不代表当前代码**。
 
 | 文档 | 内容 |
@@ -12,6 +12,7 @@
 | [04-期末设计报告.md](04-期末设计报告.md) | 需求分析、系统设计、关键实现、测试用例、成员分工 |
 | [05-首页Hero改版提示词.md](05-首页Hero改版提示词.md) | securify 风格全屏 Hero 的改写版提示词与落地记录（第三轮） |
 | [06-新粗野主义改版提示词.md](06-新粗野主义改版提示词.md) | marjoballabani 风格的新粗野主义提示词：令牌、组件规格、动效与落地映射（第四轮） |
+| [07-开发记录-后端迁移SpringBoot.md](07-开发记录-后端迁移SpringBoot.md) | FastAPI + SQLite → Spring Boot 3 + MySQL 的迁移记录与接口对照（第五轮） |
 
 ## 归档：archive-旧版Vue方案/
 
@@ -21,3 +22,6 @@ Vue 2 + Vue Router + FastAPI + MySQL 的「上门托管平台」版本（15 条�
 ```bash
 git checkout 91823b3 -- client server
 ```
+
+另外，2026-12-17 那版的 FastAPI + SQLite 后端（`backend/`）仍留在项目里，只作开发痕迹对照，
+**当前运行的入口是 `backend-springboot/`（Spring Boot 3 + MySQL 8）**，详见 07 号文档。

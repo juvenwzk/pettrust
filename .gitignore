@@ -1,12 +1,20 @@
-# Python
+# Python（旧版 FastAPI 后端仍保留在 backend/，不删但也不再是主后端）
 __pycache__/
 *.py[cod]
 .venv/
 .env
 
-# 运行时生成的 SQLite 数据库（首次启动自动重建并写入种子数据）
+# 运行时生成的 SQLite 数据库
 backend/*.db
 backend/*.db-journal
+
+# Java / Maven
+backend-springboot/target/
+backend-springboot/*.iml
+backend-springboot/.idea/
+
+# 数据库密码等本机配置（模板见 backend-springboot/mysql.env.example）
+backend-springboot/mysql.env
 
 # Node（旧版前端遗留，已移除）
 node_modules/

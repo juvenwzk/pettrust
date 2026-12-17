@@ -1,0 +1,37 @@
+server:
+  port: ${SERVER_PORT:8000}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: pettrust-server
+  datasource:
+    # createDatabaseIfNotExist=true：第一次启动会自动建 pettrust_app 库，不用手工 create database（避开本机已有的旧 pettrust 库）
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:pettrust_app}?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+  jackson:
+    default-property-inclusion: always
+
+# 前端静态资源目录（index.html 与 static/ 所在目录），默认是 backend-springboot 的上一级
+app:
+  root-dir: ${APP_ROOT:..}
+
+logging:
+  level:
+    root: info
+    com.pettrust: info
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %-40logger{36} - %msg%n"
