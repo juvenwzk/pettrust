@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宠信 PetTrust｜宠物专车托运 · 家庭寄养 · 上门喂养</title>
+<meta name="description" content="宠信 PetTrust 提供宠物专车托运、家庭式寄养、上门喂养、门到门接送与宠物健康档案托管服务。全程空调专车、专人跟车、每日视频日报，让每一次托付都有回执。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+/* ===================== 基础 ===================== */
+:root{
+  --ink:#151515;
+  --ink-soft:#1f1f1f;
+  --orange:#e95412;
+  --orange-d:#c7430a;
+  --orange-l:#fff2ea;
+  --text:#4e4e4e;
+  --muted:#8a8f98;
+  --line:#e6e8ec;
+  --soft:#f5f6f8;
+  --white:#fff;
+  --radius:4px;
+  --shadow:0 14px 44px rgba(21,21,21,.10);
+  --max:1180px;
+  --font:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.75;
+  color:var(--text);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+.section{padding:78px 0}
+.section--soft{background:var(--soft)}
+.section--tight{padding:56px 0}
+.sec-head{max-width:740px;margin:0 auto 46px;text-align:center}
+.sec-head h2{font-size:31px;line-height:1.4;color:var(--ink);letter-spacing:.5px;font-weight:700}
+.sec-head h2::after{content:"";display:block;width:46px;height:3px;background:var(--orange);margin:16px auto 0}
+.sec-head p{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.95}
+.sec-head--left{margin-left:0;text-align:left}
+.sec-head--left h2::after{margin-left:0}
+
+/* ===================== 按钮 ===================== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  height:46px;padding:0 26px;border-radius:var(--radius);border:1px solid transparent;
+  font-size:15px;font-weight:500;letter-spacing:.5px;transition:.25s;white-space:nowrap;
+}
+.btn--primary{background:var(--orange);color:#fff}
+.btn--primary:hover{background:var(--orange-d);transform:translateY(-1px);box-shadow:0 10px 24px rgba(233,84,18,.28)}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn--ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn--line{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn--line:hover{border-color:var(--orange);color:var(--orange)}
+.btn--sm{height:38px;padding:0 18px;font-size:14px}
+.btn--block{width:100%}
+
+/* ===================== 顶栏 ===================== */
+.site-header{
+  position:sticky;top:0;z-index:80;background:var(--ink);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;background:var(--orange);
+  display:grid;place-items:center;color:#fff;
+}
+.brand-mark svg{width:23px;height:23px}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{color:#fff;font-size:20px;letter-spacing:2px;font-weight:700}
+.brand-text em{font-style:normal;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:3px}
+.main-nav{display:flex;align-items:center;gap:4px}
+.main-nav > li{position:relative}
+.main-nav > li > a{
+  display:block;padding:9px 16px;border-radius:var(--radius);color:#fff;
+  font-size:15px;transition:.2s;
+}
+.main-nav > li > a:hover,.main-nav > li > a.is-active{background:var(--orange)}
+.main-nav .caret{display:inline-block;margin-left:5px;font-size:10px;opacity:.7;transform:translateY(-1px)}
+.dropdown{
+  position:absolute;top:100%;left:0;min-width:186px;padding:6px;margin-top:8px;
+  background:rgba(0,0,0,.94);border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:.22s;
+}
+.main-nav > li:hover .dropdown,.main-nav > li:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
+.dropdown a{display:block;padding:9px 14px;border-radius:4px;color:rgba(255,255,255,.85);font-size:14px}
+.dropdown a:hover{background:var(--orange);color:#fff}
+.nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.nav-phone{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.78);font-size:14px}
+.nav-phone svg{width:16px;height:16px;color:var(--orange)}
+.nav-toggle{
+  display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;background:transparent;padding:0;place-items:center;
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:#fff;margin:3px auto}
+
+/* ===================== 首屏轮播 ===================== */
+.hero{position:relative;height:606px;overflow:hidden;background:#0d0d0d}
+.slide{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity .9s ease;
+}
+.slide.is-active{opacity:1}
+.slide::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.62) 44%,rgba(8,8,8,.12) 100%);
+}
+.slide-inner{
+  position:relative;z-index:2;height:100%;max-width:var(--max);margin:0 auto;padding:0 20px;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+}
+.slide-inner > *{max-width:620px}
+.slide-tag{
+  display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;
+  border:1px solid rgba(255,255,255,.35);border-radius:30px;
+  color:rgba(255,255,255,.9);font-size:12px;letter-spacing:2px;
+}
+.slide-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.slide h1{
+  margin-top:22px;color:#fff;font-size:46px;line-height:1.28;font-weight:700;
+  letter-spacing:1px;text-shadow:0 6px 30px rgba(0,0,0,.45);
+}
+.slide p{
+  margin-top:18px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.95;
+  max-width:520px;text-shadow:0 2px 14px rgba(0,0,0,.5);
+}
+.slide-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.slide.is-active .slide-tag{animation:rise .7s .1s both}
+.slide.is-active h1{animation:rise .8s .2s both}
+.slide.is-active p{animation:rise .8s .32s both}
+.slide.is-active .slide-actions{animation:rise .8s .44s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  background:rgba(0,0,0,.2);color:#fff;font-size:22px;line-height:1;
+  display:grid;place-items:center;transition:.25s;
+}
+.hero-arrow:hover{background:var(--orange);border-color:var(--orange)}
+.hero-arrow.prev{left:26px}
+.hero-arrow.next{right:26px}
+.hero-dots{
+  position:absolute;left:0;right:0;bottom:34px;z-index:5;
+  display:flex;justify-content:center;gap:9px;
+}
+.hero-dots button{
+  width:34px;height:4px;border-radius:2px;border:0;padding:0;
+  background:rgba(255,255,255,.38);transition:.25s;
+}
+.hero-dots button.is-active{background:var(--orange);width:46px}
+
+/* ===================== 快捷查询 ===================== */
+.quick{position:relative;z-index:20;margin-top:-58px}
+.quick-card{
+  background:#fff;border-radius:8px;border-top:4px solid var(--orange);
+  box-shadow:var(--shadow);padding:22px 24px;
+  display:grid;grid-template-columns:repeat(4,1fr) 190px;gap:16px;align-items:end;
+}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:12.5px;color:#6f747c;letter-spacing:.6px}
+.field input,.field select,.field textarea{
+  width:100%;height:46px;padding:0 13px;border:1px solid #dcdfe4;border-radius:var(--radius);
+  font-size:14px;color:var(--text);background:#fff;font-family:inherit;transition:.2s;
+  appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:11px;
+  padding-right:34px;
+}
+.field textarea{height:98px;padding:12px 13px;resize:vertical;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(233,84,18,.13);
+}
+.field .err-msg{display:none;color:#d5341f;font-size:12px;line-height:1.5}
+.field.is-err input,.field.is-err select{border-color:#d5341f}
+.field.is-err .err-msg{display:block}
+
+/* ===================== 服务卡 ===================== */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{
+  display:flex;gap:16px;padding:26px 24px;background:#fff;
+  border:1px solid var(--line);border-radius:6px;transition:.28s;
+}
+.svc-card:hover{
+  transform:translateY(-4px);border-color:rgba(233,84,18,.35);
+  box-shadow:0 18px 38px rgba(233,84,18,.12);
+}
+.svc-ico{
+  flex:0 0 52px;width:52px;height:52px;border-radius:12px;background:var(--orange-l);
+  color:var(--orange);display:grid;place-items:center;
+}
+.svc-ico svg{width:26px;height:26px}
+.svc-body{min-width:0}
+.svc-body h3{font-size:17px;color:var(--ink);font-weight:700;letter-spacing:.4px}
+.svc-body p{margin-top:8px;font-size:13.5px;color:#7c8188;line-height:1.85}
+.svc-more{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  font-size:13px;color:var(--orange);font-weight:500;
+}
+.svc-more::after{content:"→";transition:.25s}
+.svc-card:hover .svc-more::after{transform:translateX(4px)}
+
+/* ===================== 数据条 ===================== */
+.stats{background:var(--ink);color:#fff;padding:52px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:38px;line-height:1.2;color:#fff;font-weight:700;letter-spacing:1px}
+.stat b span{font-size:inherit;color:var(--orange);margin:0;display:inline;letter-spacing:0}
+.stat > span{display:block;margin-top:8px;font-size:13.5px;color:rgba(255,255,255,.6);letter-spacing:1px}
+
+/* ===================== 服务流程 ===================== */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:step}
+.flow li{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;
+  padding:26px 20px 22px;text-align:center;
+}
+.flow li::before{
+  counter-increment:step;content:"0" counter(step);
+  display:block;font-size:26px;font-weight:700;color:rgba(233,84,18,.22);
+  letter-spacing:2px;line-height:1;margin-bottom:12px;
+}
+.flow li::after{
+  content:"";position:absolute;top:38px;right:-13px;width:10px;height:10px;
+  border-top:1.5px solid #d7dae0;border-right:1.5px solid #d7dae0;transform:rotate(45deg);
+}
+.flow li:last-child::after{display:none}
+.flow h3{font-size:15.5px;color:var(--ink);font-weight:700}
+.flow p{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.8}
+
+/* ===================== 表格 ===================== */
+.tbl-wrap{
+  overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:6px;
+}
+table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+table.data th{
+  padding:14px 16px;text-align:left;background:#fafafa;color:#2b2b2b;
+  font-weight:600;font-size:13.5px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+table.data td{padding:14px 16px;border-bottom:1px solid #f1f2f5;color:var(--text);vertical-align:middle}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data tbody tr:hover{background:#fffaf6}
+table.data code{font-family:var(--font);font-size:13px;color:#6b7078;letter-spacing:.4px}
+.pill{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:20px;
+  font-size:12px;line-height:1;white-space:nowrap;
+}
+.pill--booked{background:#eef4ff;color:#2f6bd8}
+.pill--picked{background:#e8f7f8;color:#0f8b95}
+.pill--moving{background:var(--orange-l);color:var(--orange)}
+.pill--foster{background:#f1edff;color:#6b4ad8}
+.pill--arrived{background:#e9f8ee;color:#1c8a4b}
+.pill--done{background:#f2f4f7;color:#6f7680}
+.link{color:var(--orange);font-weight:500}
+.link:hover{text-decoration:underline}
+.tbl-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.tbl-foot span{font-size:13px;color:var(--muted)}
+
+/* ===================== 图集 ===================== */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal{position:relative;border-radius:6px;overflow:hidden;background:#eee}
+.gal img{width:100%;height:270px;object-fit:cover;transition:transform .7s ease}
+.gal:hover img{transform:scale(1.06)}
+.gal figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:36px 18px 15px;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;
+}
+.gal figcaption b{display:block;font-size:15px;font-weight:600}
+.gal figcaption span{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:2px}
+
+/* ===================== 评价 ===================== */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 26px;
+  position:relative;transition:.28s;
+}
+.quote:hover{box-shadow:0 16px 36px rgba(21,21,21,.08);transform:translateY(-3px)}
+.quote::before{
+  content:"“";position:absolute;right:22px;top:6px;font-size:56px;line-height:1;
+  color:rgba(233,84,18,.14);font-family:Georgia,serif;
+}
+.quote p{font-size:14px;line-height:1.95;color:#5b6068;min-height:84px}
+.quote-by{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px dashed #e8eaee}
+.avatar{
+  width:40px;height:40px;border-radius:50%;background:var(--orange-l);color:var(--orange);
+  display:grid;place-items:center;font-size:15px;font-weight:700;flex:0 0 40px;
+}
+.quote-by .who b{display:block;font-size:14px;color:var(--ink)}
+.quote-by .who span{display:block;font-size:12.5px;color:var(--muted)}
+
+/* ===================== 联系条 ===================== */
+.cta-band{
+  background:linear-gradient(100deg,#e95412 0%,#f26f2c 55%,#e95412 100%);
+  color:#fff;padding:46px 0;
+}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.cta-text{display:flex;align-items:center;gap:20px}
+.cta-ico{
+  width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.16);
+  display:grid;place-items:center;flex:0 0 60px;
+}
+.cta-ico svg{width:28px;height:28px;color:#fff}
+.cta-text h2{font-size:25px;font-weight:700;letter-spacing:.5px}
+.cta-text p{margin-top:6px;color:rgba(255,255,255,.88);font-size:14px}
+.cta-text p b{font-size:16px;letter-spacing:1px}
+.cta-band .btn--ghost{height:48px}
+
+/* ===================== 页脚 ===================== */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.6);padding-top:58px}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:36px;padding-bottom:46px}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.foot-brand b{color:#fff;font-size:19px;letter-spacing:2px}
+.foot-about{font-size:13.5px;line-height:2;color:rgba(255,255,255,.5);max-width:280px}
+.foot-contact{margin-top:20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.foot-contact span{color:rgba(255,255,255,.72)}
+.foot-col h4{color:#fff;font-size:15px;margin-bottom:16px;font-weight:600;letter-spacing:.5px}
+.foot-col a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,255,.55);transition:.2s}
+.foot-col a:hover{color:var(--orange);padding-left:3px}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding:20px 0;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12.5px;color:rgba(255,255,255,.4);
+}
+.foot-bottom a:hover{color:rgba(255,255,255,.75)}
+
+/* ===================== 内页页头 ===================== */
+.page-head{
+  background:
+    radial-gradient(circle at 82% 30%,rgba(233,84,18,.28),transparent 46%),
+    linear-gradient(120deg,#151515 0%,#1e1e1e 62%,#241a14 100%);
+  color:#fff;padding:56px 0 48px;position:relative;overflow:hidden;
+}
+.page-head::after{
+  content:"";position:absolute;right:-40px;bottom:-70px;width:280px;height:280px;
+  border-radius:50%;border:56px solid rgba(233,84,18,.10);
+}
+.crumb{font-size:12.5px;color:rgba(255,255,255,.5);letter-spacing:1px}
+.crumb a:hover{color:#fff}
+.page-head h1{margin-top:14px;font-size:32px;font-weight:700;letter-spacing:1px;position:relative;z-index:2}
+.page-head p{margin-top:12px;color:rgba(255,255,255,.66);font-size:14.5px;max-width:640px;position:relative;z-index:2}
+
+/* ===================== 视图切换 ===================== */
+.view{display:none}
+.view.is-active{display:block}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===================== 价格计算 ===================== */
+.calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px}
+.panel--dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid .col-2{grid-column:1 / -1}
+.form-actions{display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.7}
+.result-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.result-head span{font-size:13px;color:rgba(255,255,255,.55);letter-spacing:1px}
+.result-head .total{font-size:40px;font-weight:700;color:#ff8a50;line-height:1.1}
+.result-head .total small{font-size:15px;font-weight:400;color:rgba(255,255,255,.6);margin-right:4px}
+.result-rows{margin-top:6px}
+.result-rows li{
+  display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  font-size:13.5px;color:rgba(255,255,255,.72);border-bottom:1px dashed rgba(255,255,255,.09);
+}
+.result-rows li b{color:#fff;font-weight:500}
+.result-note{margin-top:16px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.45)}
+.calc-empty{color:rgba(255,255,255,.5);font-size:14px;padding:34px 0;text-align:center}
+
+/* ===================== 订单表单 / 结果 ===================== */
+.success{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:40px 32px;text-align:center;
+}
+.success-ico{
+  width:64px;height:64px;border-radius:50%;background:#e9f8ee;color:#1c8a4b;
+  display:grid;place-items:center;margin:0 auto 20px;
+}
+.success-ico svg{width:30px;height:30px}
+.success h2{font-size:24px;color:var(--ink)}
+.success > p{margin-top:10px;color:var(--muted);font-size:14px}
+.success .order-no{
+  display:inline-block;margin-top:18px;padding:10px 20px;background:var(--orange-l);
+  color:var(--orange);border-radius:4px;font-size:16px;letter-spacing:1px;font-weight:600;
+}
+.sum-list{margin:26px auto 0;max-width:460px;text-align:left}
+.sum-list li{
+  display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:14px;
+  border-bottom:1px dashed #e9ebef;color:#6b7078;
+}
+.sum-list li b{color:var(--ink);font-weight:500}
+.success .form-actions{justify-content:center}
+
+/* ===================== 记录详情 ===================== */
+.detail-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.dl{display:grid;grid-template-columns:104px 1fr;gap:0}
+.dl dt{padding:11px 0;font-size:13.5px;color:var(--muted);border-bottom:1px dashed #eceef2}
+.dl dd{padding:11px 0;margin:0;font-size:14px;color:var(--ink);border-bottom:1px dashed #eceef2}
+.timeline{padding-left:6px}
+.timeline li{position:relative;padding:0 0 26px 26px;border-left:1px solid #e6e8ec}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li::before{
+  content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2px solid #d5d8de;
+}
+.timeline li.is-done::before{background:var(--orange);border-color:var(--orange)}
+.timeline li.is-now::before{box-shadow:0 0 0 5px rgba(233,84,18,.16)}
+.timeline b{display:block;font-size:14.5px;color:var(--ink);font-weight:600}
+.timeline span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.timeline li:not(.is-done):not(.is-now) b{color:#b3b7bd}
+
+/* ===================== 联系页 ===================== */
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.contact-card{border:1px solid var(--line);border-radius:6px;padding:24px;background:#fff}
+.contact-card svg{width:26px;height:26px;color:var(--orange)}
+.contact-card h3{margin-top:14px;font-size:15px;color:var(--ink)}
+.contact-card p{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.85;word-break:break-all}
+.map-box{
+  margin-top:26px;border:1px solid var(--line);border-radius:8px;background:var(--soft);
+  padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.map-box div{background:#fff;border-radius:6px;padding:18px 20px;border:1px solid #eef0f3}
+.map-box b{display:block;font-size:14.5px;color:var(--ink)}
+.map-box span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.8}
+.faq{margin-top:26px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.faq details{border-bottom:1px solid #f0f2f5}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  padding:18px 22px;font-size:15px;color:var(--ink);cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:500;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--orange);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"－"}
+.faq details p{padding:0 22px 20px;font-size:13.5px;color:var(--muted);line-height:1.95}
+
+/* ===================== 关于页 ===================== */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.about-grid img{border-radius:8px;width:100%;height:100%;object-fit:cover;box-shadow:var(--shadow)}
+.about-copy h2{font-size:28px;color:var(--ink);line-height:1.45}
+.about-copy h2::after{content:"";display:block;width:46px;height:3px;background:var(--orange);margin:16px 0 0}
+.about-copy p{margin-top:18px;font-size:14.5px;color:#5d626a;line-height:2}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.value{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 24px}
+.value b{display:block;font-size:16px;color:var(--ink)}
+.value p{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.9}
+.tagline{
+  margin-top:34px;padding:22px 26px;border-left:3px solid var(--orange);
+  background:var(--orange-l);border-radius:0 6px 6px 0;
+  font-size:14.5px;color:#7a4a2c;line-height:2;
+}
+
+/* ===================== 服务详情块 ===================== */
+.svc-block{
+  display:grid;grid-template-columns:64px 1fr;gap:22px;padding:30px;
+  background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:20px;
+  scroll-margin-top:96px;
+}
+.svc-block .svc-ico{width:64px;height:64px;flex:0 0 64px;border-radius:14px}
+.svc-block .svc-ico svg{width:30px;height:30px}
+.svc-block h2{font-size:21px;color:var(--ink);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.svc-block h2 em{
+  font-style:normal;font-size:11.5px;color:var(--orange);border:1px solid rgba(233,84,18,.35);
+  border-radius:20px;padding:2px 10px;letter-spacing:1px;font-weight:400;
+}
+.svc-block > div > p{margin-top:12px;font-size:14px;color:#6b7078;line-height:1.95}
+.svc-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:16px}
+.svc-list li{position:relative;padding-left:18px;font-size:13.5px;color:#5d626a;line-height:1.9}
+.svc-list li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:1px;background:var(--orange)}
+
+/* ===================== 提示条 ===================== */
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);z-index:200;
+  background:rgba(21,21,21,.94);color:#fff;padding:12px 22px;border-radius:6px;
+  font-size:14px;opacity:0;pointer-events:none;transition:.28s;max-width:88vw;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* ===================== 响应式 ===================== */
+@media (max-width:1080px){
+  .quick-card{grid-template-columns:repeat(2,1fr);gap:14px}
+  .quick-card .btn{grid-column:1 / -1}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .flow li::after{display:none}
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .calc-grid,.detail-grid,.about-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .stat:nth-child(2){border-right:0}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (max-width:880px){
+  .nav-toggle{display:grid}
+  .nav-phone{display:none}
+  .main-nav{
+    position:fixed;inset:76px 0 auto 0;background:var(--ink);flex-direction:column;
+    align-items:stretch;gap:0;padding:12px 20px 22px;border-bottom:1px solid rgba(255,255,255,.08);
+    display:none;max-height:calc(100vh - 76px);overflow:auto;
+  }
+  .main-nav.is-open{display:flex}
+  .main-nav > li > a{padding:12px 10px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .dropdown{
+    position:static;opacity:1;visibility:visible;transform:none;background:transparent;
+    box-shadow:none;padding:0 0 6px 12px;margin:0;display:none;
+  }
+  .main-nav > li.is-open .dropdown{display:block}
+  .hero{height:520px}
+  .slide h1{font-size:34px}
+  .slide p{font-size:14.5px}
+  .section{padding:56px 0}
+  .sec-head h2{font-size:25px}
+  .quote-grid,.gal-grid,.value-grid,.svc-list{grid-template-columns:1fr}
+  .gal img{height:230px}
+  .svc-block{grid-template-columns:1fr;padding:24px}
+  .form-grid{grid-template-columns:1fr}
+  .map-box{grid-template-columns:1fr}
+  .cta-text h2{font-size:21px}
+  .hero-arrow{display:none}
+}
+@media (max-width:560px){
+  .quick-card{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr;gap:26px}
+  .stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:22px}
+  .stat:last-child{border-bottom:0;padding-bottom:0}
+  .foot-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .slide h1{font-size:28px}
+  .hero{height:560px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 顶栏 ===================== -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#/home" aria-label="宠信 PetTrust 首页">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <ellipse cx="7" cy="9" rx="2.1" ry="2.6"/><ellipse cx="12" cy="6.6" rx="2.1" ry="2.7"/>
+          <ellipse cx="17" cy="9" rx="2.1" ry="2.6"/><ellipse cx="19.4" cy="13.4" rx="2" ry="2.2"/>
+          <path d="M12 10.6c2.7 0 5 2.2 5 4.9 0 2-1.6 3.5-3.6 3.5-.9 0-1.3-.3-1.4-.3s-.5.3-1.4.3c-2 0-3.6-1.5-3.6-3.5 0-2.7 2.3-4.9 5-4.9z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b>宠信</b>
+        <em>PETTRUST</em>
+      </span>
+    </a>
+
+    <nav aria-label="主导航">
+      <ul class="main-nav" id="mainNav">
+        <li><a href="#/home" data-nav="home">首页</a></li>
+        <li><a href="#/about" data-nav="about">关于宠信</a></li>
+        <li>
+          <a href="#/services" data-nav="services">服务项目<span class="caret">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="#/services/ride">宠物专车托运</a></li>
+            <li><a href="#/services/foster">家庭式寄养</a></li>
+            <li><a href="#/services/feed">上门喂养</a></li>
+            <li><a href="#/services/health">宠物健康档案</a></li>
+            <li><a href="#/services/escort">门到门接送</a></li>
+            <li><a href="#/services/trust">托付保障</a></li>
+          </ul>
+        </li>
+        <li><a href="#/price" data-nav="price">价格查询</a></li>
+        <li><a href="#/order" data-nav="order">在线预约</a></li>
+        <li><a href="#/records" data-nav="records">托付记录</a></li>
+        <li><a href="#/contact" data-nav="contact">联系我们</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <span class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2z"/>
+        </svg>
+        <span>400-826-1919</span>
+      </span>
+      <a class="btn btn--primary btn--sm" href="#/order">立即预约</a>
+      <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== 视图：首页 ===================== -->
+<section class="view is-active" id="view-home">
+
+  <!-- 轮播 -->
+  <div class="hero" id="hero">
+    <div class="slide is-active" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QJyAbMflJozKxCxADpJclaHzn8k')">
+      <div class="container slide-inner">
+        <span class="slide-tag">宠物专车 · 全程空调</span>
+        <h1>给毛孩子一段<br>安心的旅程</h1>
+        <p>全程空调商务专车、专人跟车照看、GPS 全程可视，中途每两小时停车喂水查看。每一趟托付，都有照片和视频回执。</p>
+        <div class="slide-actions">
+          <a class="btn btn--primary" href="#/order">立即预约</a>
+          <a class="btn btn--ghost" href="#/price">查询参考价</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LPbhb6zMmolFKjxz4bjcmBXenLx')">
+      <div class="container slide-inner">
+        <span class="slide-tag">家庭寄养 · 一屋一宠</span>
+        <h1>出差、旅行<br>它也有人陪</h1>
+        <p>320+ 家经过面审与家访的认证寄养家庭，一屋只接一只宠物。每天两次照片视频日报，吃喝拉撒全部留痕。</p>
+        <div class="slide-actions">
+          <a class="btn btn--primary" href="#/services/foster">了解寄养</a>
+          <a class="btn btn--ghost" href="#/order">预约看家</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XVr5b9UJ4owpLvxPZcgcV7PNnce')">
+      <div class="container slide-inner">
+        <span class="slide-tag">上门喂养 · 持证喂养师</span>
+        <h1>猫留在家里<br>我们上门照顾</h1>
+        <p>喂养师持证上门：喂食换水、铲屎清洁、陪玩遛弯，全程录像上传。猫咪不必换环境，减少应激。</p>
+        <div class="slide-actions">
+          <a class="btn btn--primary" href="#/services/feed">上门服务</a>
+          <a class="btn btn--ghost" href="#/contact">咨询客服</a>
+        </div>
+      </div>
+    </div>
+    <button class="hero-arrow prev" id="heroPrev" aria-label="上一张">‹</button>
+    <button class="hero-arrow next" id="heroNext" aria-label="下一张">›</button>
+    <div class="hero-dots" id="heroDots"></div>
+  </div>
+
+  <!-- 快捷查询 -->
+  <div class="container quick">
+    <div class="quick-card">
+      <div class="field">
+        <label for="qService">服务类型</label>
+        <select id="qService">
+          <option value="ride">宠物专车托运</option>
+          <option value="foster">家庭式寄养</option>
+          <option value="feed">上门喂养</option>
+          <option value="escort">门到门接送</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qFrom">出发城市</label>
+        <select id="qFrom"></select>
+      </div>
+      <div class="field">
+        <label for="qTo">目的城市</label>
+        <select id="qTo"></select>
+      </div>
+      <div class="field">
+        <label for="qWeight">宠物体重</label>
+        <select id="qWeight">
+          <option value="0">5 公斤以内</option>
+          <option value="1">5 - 15 公斤</option>
+          <option value="2">15 - 30 公斤</option>
+          <option value="3">30 公斤以上</option>
+        </select>
+      </div>
+      <button class="btn btn--primary btn--block" id="quickCalc">查询参考价</button>
+    </div>
+  </div>
+
+  <!-- 服务项目 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>服务项目</h2>
+        <p>托运、寄养、上门、接送、健康档案与托付保障，六件事围绕同一只宠物展开，档案跟着宠物走。</p>
+      </div>
+      <div class="svc-grid" id="homeServices"></div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat reveal"><b><span data-count="128600">0</span><span>+</span></b><span>累计完成托付次数</span></div>
+      <div class="stat reveal"><b><span data-count="98.6" data-decimal="1">0</span><span>%</span></b><span>准时送达率</span></div>
+      <div class="stat reveal"><b><span data-count="320">0</span><span>+</span></b><span>认证寄养家庭</span></div>
+      <div class="stat reveal"><b><span data-count="46">0</span><span>座</span></b><span>覆盖服务城市</span></div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>一次托付是怎么完成的</h2>
+        <p>从下单到送宠回家，五个节点全部有记录、有人负责、可回溯。</p>
+      </div>
+      <ol class="flow">
+        <li class="reveal"><h3>在线预约</h3><p>填写宠物信息与行程，两小时内客服电话确认。</p></li>
+        <li class="reveal"><h3>需求核实</h3><p>核对疫苗、体重、性格与既往病史，出具方案与报价。</p></li>
+        <li class="reveal"><h3>上门接宠</h3><p>接宠前当面检查精神状态，签署托付协议并封箱。</p></li>
+        <li class="reveal"><h3>在途 / 在舍</h3><p>专车每两小时反馈，寄养每日两次日报，随时可看。</p></li>
+        <li class="reveal"><h3>送宠到家</h3><p>当面交接、健康复核，行程结束自动归档到宠物档案。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 最新托付记录 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>最新托付记录</h2>
+        <p>所有在途与历史订单均可在「托付记录」中查询状态，开头为 PT 的单号即平台受理编号。</p>
+      </div>
+      <div class="tbl-wrap reveal">
+        <table class="data">
+          <thead>
+            <tr>
+              <th><span>订单编号</span></th>
+              <th><span>宠物</span></th>
+              <th><span>服务类型</span></th>
+              <th><span>行程</span></th>
+              <th><span>日期</span></th>
+              <th><span>状态</span></th>
+              <th><span>操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="homeRecords"></tbody>
+        </table>
+      </div>
+      <div class="tbl-foot">
+        <span>展示最近 8 条记录，数据为演示样例。</span>
+        <a class="btn btn--line btn--sm" href="#/records">查看全部记录</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实景 -->
+  <section class="section section--soft section--tight">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>托付实景</h2>
+        <p>车里的位置、寄养家庭的沙发、上门喂养的那一碗水，都是我们每天在拍的东西。</p>
+      </div>
+      <div class="gal-grid">
+        <figure class="gal reveal">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NTIhb3VxoovB1ZxS4FucBBeYnkb" alt="专车后排宠物安全垫上的两只小狗" loading="lazy">
+          <figcaption><b>专车后排 · 固定安全垫</b><span>一宠一隔间，全程空调 24℃</span></figcaption>
+        </figure>
+        <figure class="gal reveal">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ITg3biho5o6UdOxMPCac1W1lnze" alt="寄养家庭窗台上休息的猫咪" loading="lazy">
+          <figcaption><b>寄养家庭 · 窗边晒太阳</b><span>猫咪单独房间，不与其他宠物混养</span></figcaption>
+        </figure>
+        <figure class="gal reveal">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H4T5bfTO3oaJKDxTfDBcbpfenid" alt="主人抱起柯基犬" loading="lazy">
+          <figcaption><b>送宠到家 · 当面交接</b><span>健康复核通过后签字，档案自动归档</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>他们这样评价宠信</h2>
+        <p>以下评价来自平台真实订单回访，为保护隐私仅保留姓氏。</p>
+      </div>
+      <div class="quote-grid">
+        <article class="quote reveal">
+          <p>从广州到长沙，路上每两个小时就发一次视频，狗子到的时候还在车上睡着。中途喂水、清理都有记录，比自己开车带它还稳。</p>
+          <div class="quote-by">
+            <span class="avatar">李</span>
+            <div class="who"><b>李女士 · 广州天河</b><span>金毛「豆豆」· 专车托运</span></div>
+          </div>
+        </article>
+        <article class="quote reveal">
+          <p>第一次把猫寄养出去，最怕它应激。寄养家庭单独给了房间，每天两次照片，连猫砂结团情况都拍了。回来体重还涨了。</p>
+          <div class="quote-by">
+            <span class="avatar">陈</span>
+            <div class="who"><b>陈先生 · 深圳南山</b><span>英短「咪咪」· 家庭寄养 7 天</span></div>
+          </div>
+        </article>
+        <article class="quote reveal">
+          <p>临时出差三天，下单当天就安排了上门。喂养师把猫砂盆刷了、地也拖了，回来家里没有味道，猫也没闹情绪。</p>
+          <div class="quote-by">
+            <span class="avatar">周</span>
+            <div class="who"><b>周女士 · 东莞南城</b><span>布偶「团子」· 上门喂养 6 次</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系条 -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <span class="cta-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2z"/>
+          </svg>
+        </span>
+        <div>
+          <h2>7 × 24 小时有人接电话</h2>
+          <p>任何时段都可以拨打 <b>400-826-1919</b>，由值班调度直接安排接宠与在途跟进。</p>
+        </div>
+      </div>
+      <a class="btn btn--ghost" href="#/contact">联系我们</a>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：关于 ===================== -->
+<section class="view" id="view-about">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/home">首页</a> / 关于宠信</div>
+      <h1>关于宠信 PetTrust</h1>
+      <p>一家把「托付」当成合同来做的宠物服务公司。2018 年在广州成立，做的是宠物托运与寄养里最容易被省略掉的那部分细节。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-copy reveal">
+        <h2>先把话说清楚<br>再把宠物接走</h2>
+        <p>宠信最早只做一件事：把宠物从 A 城送到 B 城。做着做着发现，主人真正担心的不是价格，而是「它现在怎么样」——于是我们把每一个环节都做成了可查的记录：接宠前的体检照片、在途的位置与喂水时间、寄养家庭每日的吃喝拉撒、送达时的健康复核。</p>
+        <p>到今天，宠信覆盖 46 座城市，328 家通过面审与家访的寄养家庭，累计完成 12.8 万次托付。我们没有把宠物当货物，也没有把自己当中介——每一单都有明确的负责人、明确的赔付条款和明确的交接标准。</p>
+        <div class="tagline">言而有信，宠有所托。<br>能写进协议的承诺，我们才敢说出口。</div>
+      </div>
+      <div class="reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H63jbhCvGoqQsUxZ4blcecWbnkf" alt="寄养家庭主人与狗狗在客厅" loading="lazy">
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="value-grid">
+        <div class="value reveal"><b>一宠一档</b><p>疫苗、驱虫、体检、既往病史、性格标签全部归档，跨门店、跨医院可查，接宠前先看病历再动手。</p></div>
+        <div class="value reveal"><b>全链路留痕</b><p>接宠、在途、寄养、送达四个节点的照片与时间戳自动归档，出问题时可倒查每一分钟。</p></div>
+        <div class="value reveal"><b>先行赔付</b><p>运输与寄养期间发生意外，平台先赔后追责，48 小时内启动理赔流程，不让主人自己去找人。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft section--tight">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>团队与资质</h2>
+        <p>调度、喂养师、司机三条线各自持证，不是临时拼凑的人手。</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><div class="svc-body"><h3>调度中心</h3><p>26 名专职调度，负责路线排布、在途跟进与突发处理，7×24 轮班。</p></div></div>
+        <div class="svc-card reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg></span><div class="svc-body"><h3>喂养师</h3><p>持宠物护理与急救培训证书，入职前完成 40 小时实操考核。</p></div></div>
+        <div class="svc-card reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16V7a1 1 0 0 1 1-1h9l4 4h3a1 1 0 0 1 1 1v5"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M9.5 16.5h5.5"/></svg></span><div class="svc-body"><h3>专车司机</h3><p>五年以上驾龄、无重大事故记录，随车配备航空箱、水碗与应急药品。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <span class="cta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg></span>
+        <div>
+          <h2>想实地看一次再决定？</h2>
+          <p>广州、深圳、东莞的寄养家庭支持预约上门参观，客服会陪同讲解。</p>
+        </div>
+      </div>
+      <a class="btn btn--ghost" href="#/order">预约参观</a>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：服务项目 ===================== -->
+<section class="view" id="view-services">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/home">首页</a> / 服务项目</div>
+      <h1>服务项目</h1>
+      <p>六项服务可以单独下单，也可以组合成一个完整的托付方案。价格按服务与距离计算，明细在下单前全部列出。</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container" id="serviceBlocks"></div>
+    <div class="container">
+      <div class="tbl-foot">
+        <span>需要组合方案或跨城多段行程，可直接联系客服人工排线。</span>
+        <a class="btn btn--primary btn--sm" href="#/order">在线预约</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：价格查询 ===================== -->
+<section class="view" id="view-price">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/home">首页</a> / 价格查询</div>
+      <h1>价格查询</h1>
+      <p>选择服务与城市，页面会即时给出费用明细。以下为参考价，实际以客服核实宠物状况后的报价为准。</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container calc-grid">
+      <div class="panel">
+        <div class="form-grid">
+          <div class="field col-2">
+            <label for="pService">服务类型</label>
+            <select id="pService">
+              <option value="ride">宠物专车托运</option>
+              <option value="foster">家庭式寄养</option>
+              <option value="feed">上门喂养</option>
+              <option value="escort">门到门接送</option>
+              <option value="health">宠物健康档案</option>
+              <option value="trust">托付保障</option>
+            </select>
+          </div>
+          <div class="field" data-for="cityFrom">
+            <label for="pFrom">出发 / 所在城市</label>
+            <select id="pFrom"></select>
+          </div>
+          <div class="field" data-for="cityTo">
+            <label for="pTo">目的城市</label>
+            <select id="pTo"></select>
+          </div>
+          <div class="field" data-for="weight">
+            <label for="pWeight">宠物体重</label>
+            <select id="pWeight">
+              <option value="0">5 公斤以内</option>
+              <option value="1">5 - 15 公斤</option>
+              <option value="2">15 - 30 公斤</option>
+              <option value="3">30 公斤以上</option>
+            </select>
+          </div>
+          <div class="field" data-for="urgent">
+            <label for="pUrgent">时效要求</label>
+            <select id="pUrgent">
+              <option value="0">标准（次日内发车）</option>
+              <option value="1">加急（当日发车）</option>
+            </select>
+          </div>
+          <div class="field" data-for="tier">
+            <label for="pTier">寄养标准</label>
+            <select id="pTier">
+              <option value="78">标准家庭 78 元/天</option>
+              <option value="108" selected>优选家庭 108 元/天</option>
+              <option value="158">豪华独栋 158 元/天</option>
+            </select>
+          </div>
+          <div class="field" data-for="days">
+            <label for="pDays">寄养天数</label>
+            <input id="pDays" type="number" min="1" max="90" value="5">
+          </div>
+          <div class="field" data-for="times">
+            <label for="pTimes">上门次数</label>
+            <input id="pTimes" type="number" min="1" max="60" value="6">
+          </div>
+          <div class="field" data-for="petType">
+            <label for="pPetType">宠物类型</label>
+            <select id="pPetType">
+              <option value="dog">犬</option>
+              <option value="cat">猫（寄养价 85 折）</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary" id="pCalc">计算参考价</button>
+          <a class="btn btn--line" href="#/order">直接预约</a>
+        </div>
+        <p class="hint" style="margin-top:16px">说明：里程按城市间公路里程估算，多宠物同行第二只起按 70% 计价；夜间 22:00-06:00 接宠加收 80 元。</p>
+      </div>
+
+      <div class="panel panel--dark">
+        <div id="priceResult">
+          <div class="calc-empty">选择服务并填写信息后，这里会显示费用明细。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：在线预约 ===================== -->
+<section class="view" id="view-order">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/home">首页</a> / 在线预约</div>
+      <h1>在线预约</h1>
+      <p>填写后提交，两小时内客服会电话核实宠物状况与行程。演示环境不会真实外呼，提交结果仅保存在当前页面。</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container" style="max-width:900px">
+      <form class="panel" id="orderForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="oName">联系人</label>
+            <input id="oName" type="text" placeholder="请填写真实姓名" autocomplete="name">
+            <span class="err-msg">请填写至少 2 个字的联系人姓名</span>
+          </div>
+          <div class="field">
+            <label for="oPhone">手机号</label>
+            <input id="oPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号" autocomplete="tel">
+            <span class="err-msg">请填写有效的 11 位手机号</span>
+          </div>
+          <div class="field">
+            <label for="oService">服务类型</label>
+            <select id="oService">
+              <option value="ride">宠物专车托运</option>
+              <option value="foster">家庭式寄养</option>
+              <option value="feed">上门喂养</option>
+              <option value="escort">门到门接送</option>
+              <option value="health">宠物健康档案</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oPetType">宠物类型</label>
+            <select id="oPetType">
+              <option value="犬">犬</option>
+              <option value="猫">猫</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oBreed">品种</label>
+            <input id="oBreed" type="text" placeholder="例如：金毛 / 英短">
+            <span class="err-msg">请填写宠物品种</span>
+          </div>
+          <div class="field">
+            <label for="oWeight">体重（公斤）</label>
+            <input id="oWeight" type="number" min="0.5" max="90" step="0.5" placeholder="例如：12">
+            <span class="err-msg">请填写 0.5 - 90 之间的体重</span>
+          </div>
+          <div class="field">
+            <label for="oFrom">出发 / 所在城市</label>
+            <select id="oFrom"></select>
+          </div>
+          <div class="field">
+            <label for="oTo">目的城市 / 寄养城市</label>
+            <select id="oTo"></select>
+          </div>
+          <div class="field">
+            <label for="oDate">接宠日期</label>
+            <input id="oDate" type="date">
+            <span class="err-msg">请选择接宠日期</span>
+          </div>
+          <div class="field">
+            <label for="oVaccine">疫苗情况</label>
+            <select id="oVaccine">
+              <option>已完成全部疫苗</option>
+              <option>部分完成</option>
+              <option>未接种 / 不确定</option>
+            </select>
+          </div>
+          <div class="field col-2">
+            <label for="oNote">补充说明（性格、忌口、既往病史等）</label>
+            <textarea id="oNote" placeholder="例如：怕生，需要单独房间；对鸡肉过敏；每天需要遛两次。"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit">提交预约</button>
+          <button class="btn btn--line" type="reset">重置</button>
+          <span class="hint">提交即表示同意《托付服务协议》与隐私条款（演示版不收集真实信息）。</span>
+        </div>
+      </form>
+
+      <div id="orderSuccess" style="display:none"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：托付记录 ===================== -->
+<section class="view" id="view-records">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/home">首页</a> / 托付记录</div>
+      <h1>托付记录</h1>
+      <p>平台最近受理的托付订单。点击「详情」可查看该单的交接节点与在途状态。</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="quick-card" style="margin-bottom:26px;border-top-color:var(--ink)">
+        <div class="field">
+          <label for="fService">按服务筛选</label>
+          <select id="fService">
+            <option value="">全部服务</option>
+            <option value="宠物专车托运">宠物专车托运</option>
+            <option value="家庭寄养">家庭寄养</option>
+            <option value="上门喂养">上门喂养</option>
+            <option value="门到门接送">门到门接送</option>
+            <option value="健康档案">健康档案</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label for="fKeyword">搜索单号 / 品种 / 城市</label>
+          <input id="fKeyword" type="search" placeholder="例如：金毛、长沙、PT2612">
+        </div>
+        <button class="btn btn--primary btn--block" id="fReset" type="button" style="grid-column:span 2">重置筛选</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th><span>订单编号</span></th>
+              <th><span>宠物</span></th>
+              <th><span>服务类型</span></th>
+              <th><span>行程</span></th>
+              <th><span>日期</span></th>
+              <th><span>状态</span></th>
+              <th><span>操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="allRecords"></tbody>
+        </table>
+      </div>
+      <div class="tbl-foot">
+        <span id="recordsCount">共 0 条记录</span>
+        <span>数据为演示样例，新提交的预约会置顶显示。</span>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：记录详情 ===================== -->
+<section class="view" id="view-record">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/records">托付记录</a> / 订单详情</div>
+      <h1 id="recordTitle">订单详情</h1>
+      <p id="recordSub">—</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container detail-grid">
+      <div class="panel">
+        <h2 style="font-size:18px;color:var(--ink);margin-bottom:14px">托付信息</h2>
+        <dl class="dl" id="recordDl"></dl>
+        <p class="hint" style="margin-top:16px">以上信息由受理时的预约单生成，如需修改请联系客服并提供订单编号。</p>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:18px;color:var(--ink);margin-bottom:18px">节点进度</h2>
+        <ul class="timeline" id="recordTimeline"></ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:26px">
+      <a class="btn btn--line" href="#/records">← 返回记录列表</a>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== 视图：联系我们 ===================== -->
+<section class="view" id="view-contact">
+  <div class="page-head">
+    <div class="container">
+      <div class="crumb"><a href="#/home">首页</a> / 联系我们</div>
+      <h1>联系我们</h1>
+      <p>电话、微信、门店都能找到人。夜间与节假日由调度中心值班，不会转到语音信箱。</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2z"/></svg>
+          <h3>服务热线</h3>
+          <p>400-826-1919<br>7×24 小时，人工接听</p>
+        </div>
+        <div class="contact-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <h3>商务合作</h3>
+          <p>partner@petturst.cn<br>门店、医院、宠物店联营</p>
+        </div>
+        <div class="contact-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <h3>总部地址</h3>
+          <p>广州市天河区科韵路 16 号<br>信息港 B 座 12 层</p>
+        </div>
+        <div class="contact-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <h3>客服在线时间</h3>
+          <p>电话与在线客服 7×24<br>门店接待 09:00 - 20:00</p>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <div><b>广州天河服务点</b><span>科韵路 16 号信息港 B 座 1 层<br>接宠、健康复核、临时托管</span></div>
+        <div><b>深圳南山服务点</b><span>科技园科苑路 8 号<br>跨城专车每日 09:00 / 21:00 发车</span></div>
+        <div><b>东莞南城服务点</b><span>三元路 12 号<br>寄养家庭面审与家访集合点</span></div>
+      </div>
+
+      <div class="panel" style="margin-top:26px">
+        <h2 style="font-size:19px;color:var(--ink);margin-bottom:16px">留言给我们</h2>
+        <form id="msgForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="mName">称呼</label>
+              <input id="mName" type="text" placeholder="怎么称呼您">
+              <span class="err-msg">请填写称呼</span>
+            </div>
+            <div class="field">
+              <label for="mPhone">手机号</label>
+              <input id="mPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="方便回电的号码">
+              <span class="err-msg">请填写有效的 11 位手机号</span>
+            </div>
+            <div class="field col-2">
+              <label for="mText">想咨询的内容</label>
+              <textarea id="mText" placeholder="例如：下周三从广州送一只 25 公斤的萨摩耶到长沙，想了解报价与发车时间。"></textarea>
+              <span class="err-msg">请简单描述您的需求</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">提交留言</button>
+            <span class="hint">演示版不会真实发送，提交后仅在页面内提示。</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>宠物托运需要准备什么？</summary>
+          <p>疫苗本、身份证明与常用物品（牵引绳、粮食、熟悉的玩具）。航空箱可自带，也可租用平台消毒后的标准箱。接宠前我们会当面检查精神状态与体温。</p>
+        </details>
+        <details>
+          <summary>路上能看实时位置吗？</summary>
+          <p>可以。专车全程 GPS，接单后订单页会给出在途节点；每两小时调度会发送一次照片或短视频，夜间改为文字反馈，避免打扰宠物休息。</p>
+        </details>
+        <details>
+          <summary>寄养家庭怎么筛选？</summary>
+          <p>需要提交居住证明、养宠经历并通过面审与家访，现场核查通风、独立房间、门窗防护与消毒记录。通过后仍按季度复核，不合格即下线。</p>
+        </details>
+        <details>
+          <summary>发生意外怎么赔付？</summary>
+          <p>运输与寄养期间出现健康或安全意外，平台先行赔付，48 小时内启动理赔，凭医疗票据与交接记录计算；协议中列明的免责情形除外。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <ellipse cx="7" cy="9" rx="2.1" ry="2.6"/><ellipse cx="12" cy="6.6" rx="2.1" ry="2.7"/>
+              <ellipse cx="17" cy="9" rx="2.1" ry="2.6"/><ellipse cx="19.4" cy="13.4" rx="2" ry="2.2"/>
+              <path d="M12 10.6c2.7 0 5 2.2 5 4.9 0 2-1.6 3.5-3.6 3.5-.9 0-1.3-.3-1.4-.3s-.5.3-1.4.3c-2 0-3.6-1.5-3.6-3.5 0-2.7 2.3-4.9 5-4.9z"/>
+            </svg>
+          </span>
+          <b>宠信 PETTRUST</b>
+        </div>
+        <p class="foot-about">专注宠物托运与托付服务，覆盖 46 座城市、328 家认证寄养家庭。言而有信，宠有所托。</p>
+        <div class="foot-contact">
+          <span>服务热线：400-826-1919</span>
+          <span>总部：广州市天河区科韵路 16 号</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>服务项目</h4>
+        <a href="#/services/ride">宠物专车托运</a>
+        <a href="#/services/foster">家庭式寄养</a>
+        <a href="#/services/feed">上门喂养</a>
+        <a href="#/services/escort">门到门接送</a>
+      </div>
+      <div class="foot-col">
+        <h4>帮助中心</h4>
+        <a href="#/price">价格查询</a>
+        <a href="#/records">托付记录</a>
+        <a href="#/contact">常见问题</a>
+        <a href="#/order">在线预约</a>
+      </div>
+      <div class="foot-col">
+        <h4>关于</h4>
+        <a href="#/about">公司简介</a>
+        <a href="#/about">团队与资质</a>
+        <a href="#/contact">联系我们</a>
+        <a href="#/home">服务保障</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 宠信 PetTrust · 本站为课程作业演示页面，数据均为示例</span>
+      <span id="apiState">接口：检测中…</span>
+      <span>粤 ICP 备 0000000 号 · 演示用途，不作商业宣传</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   数据
+   ========================================================= */
+const ICONS = {
+  van:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9l4 4h3a1 1 0 0 1 1 1v5"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M9.5 16.5h5.5"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg>',
+  bowl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17l-1.7 6.2a2 2 0 0 1-1.9 1.5H7.1a2 2 0 0 1-1.9-1.5z"/><path d="M8 8.5c0-1.3.9-1.7.9-3M12 8.5c0-1.3.9-1.7.9-3M16 8.5c0-1.3.9-1.7.9-3"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z"/><path d="m9.2 12 2.1 2.1 3.6-3.9"/></svg>'
+};
+
+const SERVICES = [
+  {key:'ride', name:'宠物专车托运', en:'PET RIDE', icon:'van', price:'168 元起 + 里程',
+   short:'全程空调商务专车，一宠一隔间，专人跟车，GPS 全程可视，中途每两小时喂水查看。',
+   desc:'不做混装、不转手给货运。每辆车只装同一批次的宠物，配有固定隔间、饮水器与应急药箱；调度每两小时反馈一次状态，夜间改为文字记录，不打扰宠物休息。',
+   points:['全程空调 24℃，车内温湿度实时记录','一宠一隔间，犬猫分层不混放','两小时一次状态反馈，照片或视频','随车药箱与急救培训司机']},
+  {key:'foster', name:'家庭式寄养', en:'HOME FOSTER', icon:'home', price:'78 元/天起',
+   short:'只接面审与家访通过的寄养家庭，一屋一宠，每日照片视频日报，猫犬分开安置。',
+   desc:'寄养不是把宠物塞进笼子。所有寄养家庭必须通过居住证明核验、养宠经历面谈与两次家访，独立房间、门窗防护、消毒记录缺一不可，通过后仍按季度复核。',
+   points:['一屋只接一只，避免打架与应激','每日两次日报：吃饭、排泄、精神状态','猫单独房间，避免与犬只接触','支持预约上门参观，先看环境再下单']},
+  {key:'feed', name:'上门喂养', en:'HOME VISIT', icon:'bowl', price:'58 元/次起',
+   short:'喂养师持证上门，喂食换水、铲屎清洁、陪玩遛弯，全程录像上传，猫咪不必换环境。',
+   desc:'绝大多数猫不适合频繁换环境。上门喂养让宠物留在自己家里，喂养师按约定时间上门，完成喂食、换水、铲屎、通风与陪玩，并回传照片与视频。',
+   points:['持宠物护理与急救培训证书上岗','每次服务全程录像，结束后上传','可加购浇花、收快递、开关灯','连续多天服务享受单价折扣']},
+  {key:'health', name:'宠物健康档案', en:'HEALTH PROFILE', icon:'heart', price:'免费建档',
+   short:'疫苗、驱虫、体检、既往病史统一托管，跨门店跨医院可查，接宠前先看病历。',
+   desc:'每次托付前后都会更新档案：疫苗批次、驱虫时间、体重曲线、过敏与用药记录。档案跟着宠物走，换城市、换医院、换服务人员都能直接调阅。',
+   points:['托付前后自动生成健康快照','过敏原与用药禁忌标红提示','支持导出 PDF 交给宠物医院','档案仅主人与授权服务人员可见']},
+  {key:'escort', name:'门到门接送', en:'DOOR TO DOOR', icon:'pin', price:'168 元起',
+   short:'医院、美容、机场、车站门到门接送，固定司机与固定路线，接送全程可追踪。',
+   desc:'不放心让宠物单独上路时的折中方案。固定司机熟悉小区与医院动线，接送前后各拍一次状态照片，途中不接其他单，送到后当面交给对接人。',
+   points:['固定司机，不临时换人','接送前后各一次状态留影','可代排队挂号、代取报告','支持半小时内加急派车']},
+  {key:'trust', name:'托付保障', en:'TRUST PLAN', icon:'shield', price:'按单计费',
+   short:'平台先行赔付、全程保险、协议留痕，出险 48 小时内启动理赔，责任可追溯。',
+   desc:'托运与寄养最大的风险是出事后没人认。宠信把责任写进协议：节点留痕、责任到人、先行赔付，再向责任方追偿，不让主人自己去扯皮。',
+   points:['订单确认即生成电子托付协议','意外医疗与走失均在保障范围内','平台先行赔付，48 小时启动理赔','争议可申请平台仲裁与第三方复核']}
+];
+
+const CITIES = {广州:0,佛山:28,东莞:68,深圳:135,珠海:155,中山:88,惠州:145,汕头:390,厦门:640,南昌:780,长沙:690,武汉:980,杭州:1330,上海:1440,成都:1850,西安:1980,北京:2120};
+const CITY_LIST = Object.keys(CITIES);
+const WEIGHT_FACTOR = [1,1.15,1.32,1.55];
+const WEIGHT_LABEL = ['5 公斤以内','5 - 15 公斤','15 - 30 公斤','30 公斤以上'];
+const STATUS_CLASS = {'已预约':'booked','已接宠':'picked','运输中':'moving','寄养中':'foster','已送达':'arrived','已完成':'done'};
+const TIMELINE = [
+  {key:'已预约', title:'预约受理', note:'客服已确认信息，等待接宠'},
+  {key:'已接宠', title:'上门接宠', note:'完成健康检查与协议签署'},
+  {key:'运输中', title:'在途 / 在舍', note:'每两小时反馈状态'},
+  {key:'已送达', title:'送宠到家', note:'当面交接并复核健康'},
+  {key:'已完成', title:'订单完成', note:'健康快照已归档'}
+];
+const STATUS_ORDER = ['已预约','已接宠','运输中','已送达','已完成'];
+
+let RECORDS = [
+  {id:'PT2612170112', pet:'金毛', weight:28, from:'广州·天河', to:'长沙·岳麓', service:'宠物专车托运', date:'2026-12-17', status:'运输中', price:868},
+  {id:'PT2612170109', pet:'布偶猫', weight:5, from:'深圳·南山', to:'上海·浦东', service:'宠物专车托运', date:'2026-12-17', status:'已接宠', price:1820},
+  {id:'PT2612160098', pet:'柯基', weight:12, from:'东莞·南城', to:'东莞·南城', service:'家庭寄养', date:'2026-12-16', status:'寄养中', price:324},
+  {id:'PT2612160093', pet:'英短', weight:4, from:'广州·海珠', to:'广州·海珠', service:'上门喂养', date:'2026-12-16', status:'已完成', price:136},
+  {id:'PT2612150088', pet:'边牧', weight:19, from:'佛山·禅城', to:'武汉·江汉', service:'宠物专车托运', date:'2026-12-15', status:'已送达', price:1240},
+  {id:'PT2612150081', pet:'泰迪', weight:6, from:'广州·越秀', to:'深圳·福田', service:'门到门接送', date:'2026-12-15', status:'已完成', price:168},
+  {id:'PT2612140076', pet:'布偶猫', weight:5, from:'珠海·香洲', to:'珠海·香洲', service:'家庭寄养', date:'2026-12-14', status:'已完成', price:648},
+  {id:'PT2612140069', pet:'拉布拉多', weight:31, from:'中山·石岐', to:'厦门·思明', service:'宠物专车托运', date:'2026-12-14', status:'已送达', price:1140},
+  {id:'PT2612130061', pet:'美短', weight:4, from:'广州·番禺', to:'广州·番禺', service:'健康档案', date:'2026-12-13', status:'已完成', price:0},
+  {id:'PT2612120055', pet:'柴犬', weight:11, from:'惠州·惠城', to:'南昌·西湖', service:'宠物专车托运', date:'2026-12-12', status:'已完成', price:1024},
+  {id:'PT2612120048', pet:'金渐层', weight:5, from:'深圳·宝安', to:'深圳·宝安', service:'上门喂养', date:'2026-12-12', status:'已完成', price:194},
+  {id:'PT2612110042', pet:'萨摩耶', weight:25, from:'广州·白云', to:'杭州·西湖', service:'宠物专车托运', date:'2026-12-11', status:'已完成', price:1710}
+];
+
+/* =========================================================
+   后端接口层（FastAPI + SQLite）
+   同源访问时用相对路径；直接用 file:// 打开时连本机 8000 端口。
+   后端没起来时全部自动降级为页面内置数据，不影响展示。
+   ========================================================= */
+const API = {
+  base: location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '',
+  available: false,
+  async call(path, options){
+    const opt = Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {});
+    const res = await fetch(this.base + path, opt);
+    let data = {};
+    try { data = await res.json(); } catch(e) {}
+    if(!res.ok){
+      const detail = data && data.detail;
+      const msg = Array.isArray(detail) ? '请检查表单填写' : (detail || ('接口错误 HTTP ' + res.status));
+      throw new Error(msg);
+    }
+    return data;
+  }
+};
+
+function setApiState(text, ok){
+  const el = $('#apiState');
+  if(el){ el.textContent = text; el.style.color = ok ? '#7ee2a8' : 'rgba(255,255,255,.42)'; }
+}
+
+function mapServerOrder(o){
+  return {
+    id: o.id, pet: o.breed, weight: o.weight, from: o.from_city, to: o.to_city,
+    service: o.service_name, date: o.date, status: o.status, price: o.price,
+    owner: o.owner, phone: o.phone, vaccine: o.vaccine, note: o.note,
+    priceText: o.price_text, timeline: o.timeline
+  };
+}
+
+async function bootApi(){
+  try{
+    const data = await API.call('/api/bootstrap?limit=100');
+    API.available = true;
+    if(Array.isArray(data.orders) && data.orders.length){
+      RECORDS = data.orders.map(mapServerOrder);
+      RECORDS.sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    }
+    setApiState('接口已连接 · FastAPI 服务运行中', true);
+    return data;
+  }catch(err){
+    API.available = false;
+    setApiState('演示模式 · 未连接后端，使用页面内置数据', false);
+    return null;
+  }
+}
+
+/* =========================================================
+   工具函数
+   ========================================================= */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const money = n => '¥' + Math.round(n).toLocaleString('zh-CN');
+function dist(a,b){ if(!a || !b) return 0; if(a === b) return 24; return Math.abs(CITIES[a] - CITIES[b]); }
+function todayStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('is-show'), 2600);
+}
+function statusPill(status){
+  const cls = STATUS_CLASS[status] || 'done';
+  return '<span class="pill pill--' + cls + '">' + status + '</span>';
+}
+function recordRows(list, emptyText){
+  if(!list.length){
+    return '<tr><td colspan="7" style="text-align:center;padding:36px 16px;color:#9aa0a8"><span>' + (emptyText || '暂无符合条件的记录') + '</span></td></tr>';
+  }
+  return list.map(r => {
+    return '<tr>' +
+      '<td><code>' + r.id + '</code></td>' +
+      '<td><span>' + r.pet + ' · ' + r.weight + 'kg</span></td>' +
+      '<td><span>' + r.service + '</span></td>' +
+      '<td><span>' + r.from + ' → ' + r.to + '</span></td>' +
+      '<td><span>' + r.date + '</span></td>' +
+      '<td>' + statusPill(r.status) + '</td>' +
+      '<td><a class="link" href="#/record/' + r.id + '">详情</a></td>' +
+      '</tr>';
+  }).join('');
+}
+
+/* =========================================================
+   渲染：服务卡
+   ========================================================= */
+function renderHomeServices(){
+  $('#homeServices').innerHTML = SERVICES.map(s =>
+    '<a class="svc-card reveal" href="#/services/' + s.key + '">' +
+      '<span class="svc-ico">' + ICONS[s.icon] + '</span>' +
+      '<div class="svc-body">' +
+        '<h3>' + s.name + '</h3>' +
+        '<p>' + s.short + '</p>' +
+        '<span class="svc-more">了解详情</span>' +
+      '</div>' +
+    '</a>'
+  ).join('');
+}
+
+function renderServiceBlocks(){
+  $('#serviceBlocks').innerHTML = SERVICES.map(s =>
+    '<article class="svc-block" id="svc-' + s.key + '">' +
+      '<span class="svc-ico">' + ICONS[s.icon] + '</span>' +
+      '<div>' +
+        '<h2>' + s.name + '<em>' + s.price + '</em></h2>' +
+        '<p>' + s.desc + '</p>' +
+        '<ul class="svc-list">' + s.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' +
+      '</div>' +
+    '</article>'
+  ).join('');
+}
+
+/* =========================================================
+   渲染：记录表
+   ========================================================= */
+function renderHomeRecords(){
+  const box = $('#homeRecords');
+  if(box) box.innerHTML = recordRows(RECORDS.slice(0,8));
+}
+
+function paintRecords(box, list, emptyText){
+  box.innerHTML = recordRows(list, emptyText);
+}
+
+let recordsSeq = 0;
+async function renderAllRecords(){
+  const box = $('#allRecords');
+  if(!box) return;
+  const svc = $('#fService').value;
+  const kw = $('#fKeyword').value.trim();
+
+  // 先本地过滤，保证输入即时响应
+  const local = RECORDS.filter(r => {
+    const okSvc = !svc || r.service.indexOf(svc) === 0;
+    const hay = (r.id + r.pet + r.from + r.to).toLowerCase();
+    return okSvc && (!kw || hay.indexOf(kw.toLowerCase()) > -1);
+  });
+  paintRecords(box, local, '没有找到匹配的记录，换个关键词试试');
+  $('#recordsCount').textContent = '共 ' + local.length + ' 条记录';
+
+  if(!API.available) return;
+  const seq = ++recordsSeq;
+  try{
+    const qs = new URLSearchParams({ service: svc || '', keyword: kw, limit: '100' });
+    const res = await API.call('/api/orders?' + qs.toString());
+    if(seq !== recordsSeq) return;              // 用户已再次输入，丢弃过期响应
+    if(Array.isArray(res.items)){
+      RECORDS = res.items.map(mapServerOrder);
+      paintRecords(box, RECORDS, '没有找到匹配的记录，换个关键词试试');
+      $('#recordsCount').textContent = '共 ' + RECORDS.length + ' 条记录';
+      renderHomeRecords();
+    }
+  }catch(err){ /* 接口异常时保留本地结果 */ }
+}
+
+/* =========================================================
+   渲染：记录详情
+   ========================================================= */
+async function renderRecordDetail(id){
+  let r = RECORDS.find(x => x.id === id);
+  if(!r && API.available){
+    try{
+      r = mapServerOrder(await API.call('/api/orders/' + encodeURIComponent(id)));
+      RECORDS.push(r);
+    }catch(err){ r = null; }
+  }
+  if(!r){
+    $('#recordTitle').textContent = '未找到该订单';
+    $('#recordSub').textContent = '请返回「托付记录」重新选择。';
+    $('#recordDl').innerHTML = '';
+    $('#recordTimeline').innerHTML = '';
+    return;
+  }
+  $('#recordTitle').textContent = r.id;
+  $('#recordSub').textContent = r.pet + ' · ' + r.service + ' · ' + r.from + ' → ' + r.to + ' · ' + r.date;
+
+  const rows = [
+    ['宠物品种', r.pet],
+    ['体重', r.weight + ' 公斤'],
+    ['服务类型', r.service],
+    ['行程', r.from + ' → ' + r.to],
+    ['接宠日期', r.date],
+    ['当前状态', r.status],
+    ['费用合计', r.priceText || (r.price ? money(r.price) : '免费 / 面议')],
+    ['责任人', r.status === '已完成' ? '已归档' : '调度 07 号']
+  ];
+  if(r.owner) rows.splice(6, 0, ['联系人', r.owner + (r.phone ? '（' + r.phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2') + '）' : '')]);
+  if(r.vaccine) rows.push(['疫苗情况', r.vaccine]);
+  if(r.note && r.note !== '无') rows.push(['补充说明', r.note]);
+  $('#recordDl').innerHTML = rows.map(([k,v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+
+  let nowIndex = STATUS_ORDER.indexOf(r.status);
+  if(r.status === '运输中' || r.status === '寄养中') nowIndex = 2;
+  if(r.status === '已完成') nowIndex = 4;
+  let tl = '';
+  TIMELINE.forEach((t,i) => {
+    let cls = '';
+    if(i < nowIndex) cls = 'is-done';
+    else if(i === nowIndex) cls = 'is-done is-now';
+    tl += '<li class="' + cls + '"><b>' + t.title + '</b><span>' + t.note + '</span></li>';
+  });
+  $('#recordTimeline').innerHTML = tl;
+}
+
+/* =========================================================
+   价格计算
+   ========================================================= */
+function fillCitySelects(){
+  const opts = CITY_LIST.map(c => '<option value="' + c + '">' + c + '</option>').join('');
+  ['#qFrom','#qTo','#pFrom','#pTo','#oFrom','#oTo'].forEach(sel => {
+    const el = $(sel);
+    if(el) el.innerHTML = opts;
+  });
+  ['#qFrom','#pFrom','#oFrom'].forEach(s => { if($(s)) $(s).value = '广州'; });
+  ['#qTo','#oTo'].forEach(s => { if($(s)) $(s).value = '长沙'; });
+  if($('#pTo')) $('#pTo').value = '上海';
+}
+
+function currentServiceFields(){
+  const svc = $('#pService').value;
+  const show = {
+    cityFrom: ['ride','foster','feed','escort'].indexOf(svc) > -1,
+    cityTo: ['ride','escort'].indexOf(svc) > -1,
+    weight: ['ride','escort'].indexOf(svc) > -1,
+    urgent: ['ride','escort'].indexOf(svc) > -1,
+    tier: svc === 'foster',
+    days: svc === 'foster',
+    times: svc === 'feed',
+    petType: ['foster','feed'].indexOf(svc) > -1
+  };
+  $$('#view-price .field[data-for]').forEach(f => {
+    f.style.display = show[f.dataset.for] ? '' : 'none';
+  });
+}
+
+function computePriceLocal(){
+  const svc = $('#pService').value;
+  const from = $('#pFrom').value;
+  const to = $('#pTo').value;
+  const wIdx = Number($('#pWeight').value);
+  const urgent = $('#pUrgent').value === '1';
+  const tier = Number($('#pTier').value);
+  const days = Math.max(1, Math.min(90, Number($('#pDays').value) || 1));
+  const times = Math.max(1, Math.min(60, Number($('#pTimes').value) || 1));
+  const petType = $('#pPetType').value;
+  const km = dist(from, to);
+  const rows = [];
+  let total = 0;
+  let note = '参考价已含基础保险与平台服务费，不含特殊需求（如代购物品、临时加夜）。';
+
+  if(svc === 'ride'){
+    const base = 168;
+    const mileFee = km * 1.15;
+    const weightFee = (base + mileFee) * (WEIGHT_FACTOR[wIdx] - 1);
+    const safe = 20;
+    let sub = base + mileFee + weightFee + safe;
+    rows.push(['起步价（含 10 公里）', money(base)]);
+    rows.push(['里程费 · ' + km + ' 公里 × ¥1.15', money(mileFee)]);
+    rows.push(['体重系数 · ' + WEIGHT_LABEL[wIdx] + ' ×' + WEIGHT_FACTOR[wIdx], money(weightFee)]);
+    rows.push(['平台保障与保险', money(safe)]);
+    if(urgent){
+      const extra = sub * 0.25;
+      rows.push(['加急调度（当日发车）+25%', money(extra)]);
+      sub += extra;
+    }
+    total = sub;
+  }else if(svc === 'foster'){
+    const petFactor = petType === 'cat' ? 0.85 : 1;
+    const dayFee = tier * petFactor;
+    const pickup = 60;
+    total = dayFee * days + pickup;
+    rows.push(['寄养日价 · ' + tier + ' 元/天' + (petType === 'cat' ? '（猫 85 折）' : ''), money(dayFee) + ' × ' + days + ' 天']);
+    rows.push(['寄养天数', days + ' 天']);
+    rows.push(['接送服务（可选）', money(pickup)]);
+    note = '连续寄养满 7 天按 95 折、满 15 天按 9 折结算，折扣在客服确认时体现。';
+  }else if(svc === 'feed'){
+    const per = 58;
+    const traffic = 20;
+    total = per * times + traffic;
+    rows.push(['单次上门 · ¥58', money(per) + ' × ' + times + ' 次']);
+    rows.push(['交通补贴', money(traffic)]);
+    if(times >= 6) { const off = total * 0.1; total -= off; rows.push(['连续 6 次以上 9 折', '-' + money(off)]); }
+    note = '每只宠物每次上门 40 分钟起，多一只加 20 元。';
+  }else if(svc === 'escort'){
+    const base = 168;
+    const mileFee = km * 1.6;
+    let sub = base + mileFee;
+    rows.push(['起步价（含 8 公里）', money(base)]);
+    rows.push(['里程费 · ' + km + ' 公里 × ¥1.6', money(mileFee)]);
+    if(urgent){ const extra = sub * 0.3; sub += extra; rows.push(['半小时加急 +30%', money(extra)]); }
+    total = sub;
+    note = '接送范围限同城及相邻城市，跨省接送请选择专车托运。';
+  }else if(svc === 'health'){
+    rows.push(['健康档案建档', '免费']);
+    rows.push(['疫苗 / 体检本转录', '¥30 / 次']);
+    total = 0;
+    note = '档案服务对平台订单免费开放，单独建档收取 30 元转录费。';
+  }else{
+    rows.push(['托付保障', '按订单金额 3% 计费']);
+    total = 0;
+    note = '保障方案随订单自动附加，无需单独下单；如需提高保额请联系客服。';
+  }
+
+  const box = $('#priceResult');
+  if(total > 0){
+    box.innerHTML =
+      '<div class="result-head"><span>预估费用' + (svc === 'foster' ? '（' + days + ' 天）' : '') + '</span>' +
+      '<span class="total"><small>¥</small>' + Math.round(total).toLocaleString('zh-CN') + '</span></div>' +
+      '<ul class="result-rows">' + rows.map(([k,v]) => '<li><span>' + k + '</span><b>' + v + '</b></li>').join('') + '</ul>' +
+      '<p class="result-note">' + note + '</p>';
+  }else{
+    box.innerHTML =
+      '<div class="result-head"><span>该项服务</span><span class="total" style="font-size:26px">面议 / 免费</span></div>' +
+      '<ul class="result-rows">' + rows.map(([k,v]) => '<li><span>' + k + '</span><b>' + v + '</b></li>').join('') + '</ul>' +
+      '<p class="result-note">' + note + '</p>';
+  }
+}
+
+/* =========================================================
+   报价：优先用后端 /api/quote，失败退回本地规则
+   ========================================================= */
+async function computePrice(){
+  const payload = {
+    service: $('#pService').value,
+    from_city: $('#pFrom').value,
+    to_city: $('#pTo').value,
+    weight_index: Number($('#pWeight').value),
+    urgent: $('#pUrgent').value === '1',
+    tier: $('#pTier').value,
+    days: Math.max(1, Math.min(90, Number($('#pDays').value) || 1)),
+    times: Math.max(1, Math.min(60, Number($('#pTimes').value) || 1)),
+    pet_type: $('#pPetType').value
+  };
+  if(!API.available){ computePriceLocal(); return; }
+  try{
+    const q = await API.call('/api/quote', {method:'POST', body: JSON.stringify(payload)});
+    renderServerQuote(q, payload);
+  }catch(err){
+    computePriceLocal();
+  }
+}
+
+function renderServerQuote(q, payload){
+  const box = $('#priceResult');
+  const suffix = payload.service === 'foster' ? '（' + payload.days + ' 天）' : '';
+  const totalHtml = q.total > 0
+    ? '<span class="total"><small>¥</small>' + Number(q.total).toLocaleString('zh-CN') + '</span>'
+    : '<span class="total" style="font-size:26px">面议 / 免费</span>';
+  box.innerHTML =
+    '<div class="result-head"><span>预估费用' + suffix + '</span>' + totalHtml + '</div>' +
+    '<ul class="result-rows">' + q.rows.map(r => '<li><span>' + r.label + '</span><b>' + r.value + '</b></li>').join('') + '</ul>' +
+    '<p class="result-note">' + q.note + '</p>' +
+    '<p class="result-note" style="color:rgba(126,226,168,.8)">数据来源：后端 /api/quote</p>';
+}
+
+/* =========================================================
+   表单校验
+   ========================================================= */
+function setErr(input, isErr){
+  const field = input.closest('.field');
+  if(field) field.classList.toggle('is-err', !!isErr);
+  return !isErr;
+}
+function validateOrder(){
+  let ok = true;
+  const name = $('#oName'), phone = $('#oPhone'), breed = $('#oBreed'), weight = $('#oWeight'), date = $('#oDate');
+  ok = setErr(name, name.value.trim().length < 2) && ok;
+  ok = setErr(phone, !/^1[3-9]\d{9}$/.test(phone.value.trim())) && ok;
+  ok = setErr(breed, breed.value.trim().length === 0) && ok;
+  const w = Number(weight.value);
+  ok = setErr(weight, !(w >= 0.5 && w <= 90)) && ok;
+  ok = setErr(date, !date.value) && ok;
+  return ok;
+}
+
+/* =========================================================
+   预约提交
+   ========================================================= */
+async function createOrderViaApi(data){
+  if(!API.available) return null;
+  try{
+    const res = await API.call('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify({
+        owner: data.name, phone: data.phone, service: data.svcKey,
+        pet_type: data.petType, breed: data.breed, weight: data.weight,
+        from_city: data.from, to_city: data.to, date: data.date,
+        vaccine: data.vaccine, note: data.note
+      })
+    });
+    return mapServerOrder(res);
+  }catch(err){
+    return {error: err.message || '提交失败，请稍后再试'};
+  }
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  if(!validateOrder()){ toast('请检查标红的必填项'); return; }
+
+  const name = $('#oName').value.trim();
+  const phone = $('#oPhone').value.trim();
+  const svcKey = $('#oService').value;
+  const svc = SERVICES.find(s => s.key === svcKey) || SERVICES[0];
+  const petType = $('#oPetType').value;
+  const breed = $('#oBreed').value.trim();
+  const weight = Number($('#oWeight').value);
+  const from = $('#oFrom').value;
+  const to = $('#oTo').value;
+  const date = $('#oDate').value;
+  const note = $('#oNote').value.trim();
+  const vaccine = $('#oVaccine').value;
+
+  let record = await createOrderViaApi({name, phone, svcKey, petType, breed, weight, from, to, date, note, vaccine});
+  if(record && record.error){ toast(record.error); return; }
+  if(!record){
+    const seq = String(RECORDS.length + 113).padStart(4,'0');
+    record = {
+      id: 'PT' + date.replace(/-/g,'').slice(2) + seq,
+      pet: breed, weight: weight,
+      from: from, to: to,
+      service: svcKey === 'foster' ? '家庭寄养' : (svcKey === 'feed' ? '上门喂养' : (svcKey === 'escort' ? '门到门接送' : (svcKey === 'health' ? '健康档案' : '宠物专车托运'))),
+      date: date, status: '已预约', price: 0,
+      owner: name, phone: phone, vaccine: vaccine, note: note || '无'
+    };
+  }
+  RECORDS.unshift(record);
+  renderHomeRecords();
+  renderAllRecords();
+
+  const form = $('#orderForm');
+  const success = $('#orderSuccess');
+  document.getElementById('view-order').scrollIntoView({behavior:'smooth', block:'start'});
+
+  success.innerHTML =
+    '<div class="success">' +
+      '<span class="success-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 4.5L19 7"/></svg></span>' +
+      '<h2>预约已提交</h2>' +
+      '<p>调度中心会在 2 小时内致电' + phone.slice(0,3) + '****' + phone.slice(7) + ' 与您核实信息。</p>' +
+      '<span class="order-no">' + record.id + '</span>' +
+      '<ul class="sum-list">' +
+        '<li><span>联系人</span><b>' + name + '</b></li>' +
+        '<li><span>服务类型</span><b>' + record.service + '</b></li>' +
+        '<li><span>宠物</span><b>' + petType + ' · ' + breed + ' · ' + weight + 'kg</b></li>' +
+        '<li><span>行程</span><b>' + from + ' → ' + to + '</b></li>' +
+        '<li><span>接宠日期</span><b>' + date + '</b></li>' +
+        '<li><span>疫苗情况</span><b>' + vaccine + '</b></li>' +
+        '<li><span>补充说明</span><b>' + (note || '无') + '</b></li>' +
+      '</ul>' +
+      '<div class="form-actions">' +
+        '<a class="btn btn--primary" href="#/record/' + record.id + '">查看托付记录</a>' +
+        '<button class="btn btn--line" type="button" id="orderAgain">再下一单</button>' +
+      '</div>' +
+    '</div>';
+  form.style.display = 'none';
+  success.style.display = 'block';
+  toast('预约已提交，单号 ' + id);
+  $('#orderAgain').addEventListener('click', () => {
+    form.reset();
+    form.style.display = '';
+    success.style.display = 'none';
+    success.innerHTML = '';
+    $$('#orderForm .field').forEach(f => f.classList.remove('is-err'));
+    if($('#oDate')) $('#oDate').value = todayStr();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+}
+
+/* =========================================================
+   留言提交
+   ========================================================= */
+async function submitMessage(e){
+  e.preventDefault();
+  const name = $('#mName'), phone = $('#mPhone'), text = $('#mText');
+  let ok = true;
+  ok = setErr(name, name.value.trim().length === 0) && ok;
+  ok = setErr(phone, !/^1[3-9]\d{9}$/.test(phone.value.trim())) && ok;
+  ok = setErr(text, text.value.trim().length < 5) && ok;
+  if(!ok){ toast('请检查标红的必填项'); return; }
+
+  if(API.available){
+    try{
+      const res = await API.call('/api/messages', {
+        method: 'POST',
+        body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), content: text.value.trim() })
+      });
+      toast(res.message || '留言已收到');
+    }catch(err){
+      toast('留言提交失败：' + (err.message || '请稍后再试'));
+      return;
+    }
+  }else{
+    toast('留言已收到，客服会在 2 小时内联系您（演示模式未入库）');
+  }
+  e.target.reset();
+  $$('#msgForm .field').forEach(f => f.classList.remove('is-err'));
+}
+
+/* =========================================================
+   轮播
+   ========================================================= */
+let slideIndex = 0, slideTimer = null;
+function goSlide(i){
+  const slides = $$('#hero .slide');
+  const dots = $$('#heroDots button');
+  if(!slides.length) return;
+  slideIndex = (i + slides.length) % slides.length;
+  slides.forEach((s,idx) => s.classList.toggle('is-active', idx === slideIndex));
+  dots.forEach((d,idx) => d.classList.toggle('is-active', idx === slideIndex));
+}
+function startSlides(){
+  stopSlides();
+  slideTimer = setInterval(() => goSlide(slideIndex + 1), 6500);
+}
+function stopSlides(){
+  if(slideTimer){ clearInterval(slideTimer); slideTimer = null; }
+}
+function initHero(){
+  const dots = $('#heroDots');
+  const slides = $$('#hero .slide');
+  dots.innerHTML = slides.map((_,i) => '<button type="button" aria-label="第 ' + (i+1) + ' 张"></button>').join('');
+  $$('#heroDots button').forEach((b,i) => b.addEventListener('click', () => { goSlide(i); startSlides(); }));
+  $('#heroPrev').addEventListener('click', () => { goSlide(slideIndex - 1); startSlides(); });
+  $('#heroNext').addEventListener('click', () => { goSlide(slideIndex + 1); startSlides(); });
+  const hero = $('#hero');
+  hero.addEventListener('mouseenter', stopSlides);
+  hero.addEventListener('mouseleave', startSlides);
+  startSlides();
+}
+
+/* =========================================================
+   数字滚动
+   ========================================================= */
+function animateCount(el){
+  const target = Number(el.dataset.count);
+  const decimal = Number(el.dataset.decimal || 0);
+  const dur = 1400;
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = target * eased;
+    el.textContent = decimal ? val.toFixed(decimal) : Math.round(val).toLocaleString('zh-CN');
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =========================================================
+   进入视口动画
+   ========================================================= */
+let revealObserver = null;
+function initReveal(){
+  if(!('IntersectionObserver' in window)){
+    $$('.reveal').forEach(el => el.classList.add('in'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        const counters = $$('[data-count]', en.target);
+        counters.forEach(c => { if(!c.dataset.done){ c.dataset.done = '1'; animateCount(c); } });
+        revealObserver.unobserve(en.target);
+      }
+    });
+  }, {threshold:.16, rootMargin:'0px 0px -40px 0px'});
+  observeReveals();
+}
+function observeReveals(){
+  if(!revealObserver) return;
+  $$('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
+}
+
+/* =========================================================
+   路由
+   ========================================================= */
+const VIEWS = {
+  home:'view-home', about:'view-about', services:'view-services',
+  price:'view-price', order:'view-order', records:'view-records',
+  record:'view-record', contact:'view-contact'
+};
+function parseHash(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  return {route: parts[0] || 'home', param: parts[1] || ''};
+}
+function setActiveNav(route){
+  $$('.main-nav a[data-nav]').forEach(a => a.classList.toggle('is-active', a.dataset.nav === route));
+}
+function navigate(){
+  const {route, param} = parseHash();
+  const viewId = VIEWS[route] || VIEWS.home;
+  $$('.view').forEach(v => v.classList.toggle('is-active', v.id === viewId));
+  setActiveNav(route);
+  closeMobileNav();
+
+  if(route === 'home'){
+    startSlides();
+    renderHomeRecords();
+  }else{
+    stopSlides();
+  }
+
+  if(route === 'records') renderAllRecords();
+  if(route === 'record') renderRecordDetail(param);
+  if(route === 'services' && param){
+    const target = document.getElementById('svc-' + param);
+    if(target){
+      observeReveals();
+      setTimeout(() => target.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+      return;
+    }
+  }
+  if(route === 'price'){ currentServiceFields(); }
+  window.scrollTo({top:0, behavior:'auto'});
+  observeReveals();
+}
+
+/* 移动端菜单 */
+function closeMobileNav(){
+  const nav = $('#mainNav');
+  const btn = $('#navToggle');
+  if(!nav || !btn) return;
+  nav.classList.remove('is-open');
+  btn.setAttribute('aria-expanded','false');
+}
+
+/* =========================================================
+   记录视图刷新（筛选区只在记录页存在）
+   ========================================================= */
+function refreshRecordsView(){
+  if($('#allRecords')) renderAllRecords();
+}
+
+/* =========================================================
+   初始化
+   ========================================================= */
+async function init(){
+  fillCitySelects();
+  renderHomeServices();
+  renderServiceBlocks();
+  initHero();
+  initReveal();
+
+  const boot = await bootApi();          // 先把后端数据取回来，再渲染列表
+  renderHomeRecords();
+  renderAllRecords();
+
+  $('#pService').addEventListener('change', () => { currentServiceFields(); computePrice(); });
+  ['#pFrom','#pTo','#pWeight','#pUrgent','#pTier','#pDays','#pTimes','#pPetType'].forEach(sel => {
+    const el = $(sel);
+    if(el) el.addEventListener('change', computePrice);
+    if(el && el.tagName === 'INPUT') el.addEventListener('input', computePrice);
+  });
+  $('#pCalc').addEventListener('click', computePrice);
+  currentServiceFields();
+  computePrice();
+
+  // 首页快捷查询 → 价格页
+  $('#quickCalc').addEventListener('click', () => {
+    const svc = $('#qService').value;
+    $('#pService').value = svc;
+    $('#pFrom').value = $('#qFrom').value;
+    $('#pTo').value = $('#qTo').value;
+    $('#pWeight').value = $('#qWeight').value;
+    currentServiceFields();
+    computePrice();
+    location.hash = '#/price';
+    toast('已按您填写的条件计算参考价');
+  });
+
+  // 预约
+  $('#orderForm').addEventListener('submit', submitOrder);
+  $('#oDate').value = todayStr();
+  $('#msgForm').addEventListener('submit', submitMessage);
+
+  // 记录筛选
+  $('#fService').addEventListener('change', renderAllRecords);
+  $('#fKeyword').addEventListener('input', renderAllRecords);
+  $('#fReset').addEventListener('click', () => {
+    $('#fService').value = '';
+    $('#fKeyword').value = '';
+    renderAllRecords();
+  });
+
+  // 导航
+  $('#navToggle').addEventListener('click', () => {
+    const nav = $('#mainNav');
+    const open = nav.classList.toggle('is-open');
+    $('#navToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // 移动端子菜单展开
+  $$('.main-nav > li').forEach(li => {
+    const trigger = li.querySelector('a[data-nav="services"]');
+    if(trigger){
+      trigger.addEventListener('click', e => {
+        if(window.innerWidth <= 880){
+          e.preventDefault();
+          li.classList.toggle('is-open');
+        }
+      });
+    }
+  });
+  $$('.main-nav a').forEach(a => a.addEventListener('click', () => {
+    if(window.innerWidth <= 880) closeMobileNav();
+  }));
+
+  window.addEventListener('hashchange', navigate);
+  if(!location.hash) location.hash = '#/home';
+  navigate();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

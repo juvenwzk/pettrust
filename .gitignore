@@ -1,27 +1,14 @@
-# 依赖与产物
-node_modules/
-dist/
-build/
-client/.vite/
-*.log
-npm-debug.log*
-
-# Python 后端
-server/.venv/
+# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-
-# 环境与密钥
+.venv/
 .env
-.env.*
 
-# 数据库文件（由 npm run seed 生成，不入库）
-server/data/
-server/uploads/
+# Node（旧版前端遗留，已移除）
+node_modules/
+dist/
 
-# 编辑器与系统
-.vscode/
-.idea/
+# 系统
 .DS_Store
 Thumbs.db
+*.log
