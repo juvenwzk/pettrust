@@ -137,9 +137,7 @@ pettrust/
 | [docs/02-验收对照-课程评分要求.md](docs/02-验收对照-课程评分要求.md) | 对照两份课程要求文档逐项核验 |
 | [docs/03-开发记录-2026-12-18-SpringBoot重构.md](docs/03-开发记录-2026-12-18-SpringBoot重构.md) | 从 FastAPI + SQLite + Vue 2 迁到 Spring Boot + MySQL + Vue 3 的过程与踩坑 |
 | [docs/04-期末设计报告.md](docs/04-期末设计报告.md) | 需求分析、系统设计、实现要点、测试、分工 |
-| `docs/archive-旧版Vue方案/` | 2026-12-14 之前的旧版 Vue 2 + MySQL「上门托管平台」文档归档，不代表当前代码 |
 
-## 历史版本
+## 版本说明
 
-- 2026-12-17：Vue 2.7 + jQuery + FastAPI + SQLite 版本（已由本次改造替换，可从 git 历史 `0d14496` 取回）
-- 2026-12-18：整体重构为 **Spring Boot 3.3 + MySQL 8 + Vue 3**，补齐账号角色、服务端报价与分页、状态机与流转日志、调度后台、留言处理等完整业务闭环
+当前仓库只保留 Spring Boot 3.3 + MySQL 8 + Vue 3 版本；旧版 FastAPI + SQLite + Vue 2 的代码、静态资源与历史文档均已移除。
