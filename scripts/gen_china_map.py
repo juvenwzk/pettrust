@@ -2,14 +2,14 @@
 
 - 中国：阿里 DataV.GeoAtlas 行政区划（含台湾省/港澳/南海诸岛及南海断续线）
 - 周边国家：ECharts world.json（仅作方位参照，灰色淡描边）
-输出：static/js/china_map.js → var CNMAP = {w,h,land,dash,nb,cities,labels,countries}
+输出：frontend/src/data/chinaMap.js → export const CNMAP = {w,h,land,dash,nb,cities,labels,countries}
 """
 import json, math, os, urllib.request
 
 SRC_CN = "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json"
 SRC_WORLD = "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries.geojson"
 SRC_WORLD_FALLBACK = "https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/world.json"
-OUT = r"C:\Users\王照康\Desktop\宠信PetTrust-期末大作业-源码与开发痕迹(1)\static\js\china_map.js"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend", "src", "data", "chinaMap.js")
 CACHE_DIR = os.path.join(os.environ.get("TEMP", r"C:\temp"), "petturst_map")
 
 # 画幅：经度 66.5~142.5、纬度 0.5~56（比中国本域各留出约 6~7 度，放得下周边国家）
@@ -220,7 +220,7 @@ js = (
     "/* 首页服务成果地图底图：中国（阿里 DataV.GeoAtlas，含台湾省/港澳/南海诸岛及南海断续线）\n"
     "   周边国家（ECharts world.json，灰色参照），由 scripts/gen_china_map.py 生成。\n"
     "   仅用于本课程项目示意，不作测绘、出版或行政界线依据。 */\n"
-    "var CNMAP = " + json.dumps({"w": W, "h": H, "land": land, "dash": dash, "nb": nb,
+    "export const CNMAP = " + json.dumps({"w": W, "h": H, "land": land, "dash": dash, "nb": nb,
                                  "cities": cities, "labels": labels, "countries": countries},
                                ensure_ascii=False, separators=(",", ":")) + ";\n"
 )

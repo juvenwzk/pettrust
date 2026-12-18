@@ -1,18 +1,27 @@
-# Python
+# ===== Java / Maven =====
+backend-springboot/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+*.iml
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+
+# ===== Node / Vite =====
+node_modules/
+dist/
+.vite/
+
+# ===== Python（仅 scripts/gen_china_map.py 使用）=====
 __pycache__/
 *.py[cod]
 .venv/
 .env
 
-# 运行时生成的 SQLite 数据库（首次启动自动重建并写入种子数据）
-backend/*.db
-backend/*.db-journal
-
-# Node（旧版前端遗留，已移除）
-node_modules/
-dist/
-
-# 系统
+# ===== 系统与日志 =====
 .DS_Store
 Thumbs.db
 *.log
