@@ -8,6 +8,7 @@
 ## 一键启动
 
 双击根目录 `一键启动.bat`：自动找 Python → 缺依赖则安装 → 起 FastAPI → 轮询健康检查 → 打开浏览器。
+（`一键启动.bat` 只做一件事：用 PowerShell 调 `scripts/start.ps1`；真正的启动逻辑都在 `start.ps1` 里，bat 本身是纯 ASCII，怎么下载都不会因编码或换行符损坏。）
 
 - 页面：<http://127.0.0.1:8000/>　接口文档：<http://127.0.0.1:8000/docs>
 - 停止：关闭标题为「宠信 PetTrust 官网后端」的窗口
@@ -26,7 +27,8 @@ python -m uvicorn app:app --reload --port 8000
 
 ```
 pettrust/
-├─ 一键启动.bat          # 起后端 + 开浏览器
+├─ 一键启动.bat          # 启动入口（纯 ASCII 包装器，转调 scripts/start.ps1）
+├─ .gitattributes        # 强制 *.bat / *.cmd / *.ps1 以 CRLF 检出
 ├─ index.html            # 应用外壳：<pt-header> + <router-view> + <pt-footer>
 ├─ static/
 │  ├─ css/main.css       # 布局骨架与响应式
@@ -47,6 +49,7 @@ pettrust/
 │  ├─ seed_data.py       # 城市里程、服务项目、状态机、12 条演示订单
 │  └─ petturst.db        # 运行时生成，删除即重置
 ├─ scripts/
+│  ├─ start.ps1          # 一键启动逻辑：找 Python、装依赖、选端口、起 uvicorn、等健康检查、开浏览器
 │  └─ gen_china_map.py   # 生成首页地图底图（中国 DataV + 周边国家 Natural Earth → 投影/裁剪/简化 → static/js/china_map.js）
 └─ docs/                 # 启动指南 / 技术方案 / 验收对照 / 开发记录 / 期末设计报告
 ```
