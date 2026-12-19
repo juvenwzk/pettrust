@@ -24,8 +24,12 @@ public class PricingService {
         return "¥" + String.format(Locale.CHINA, "%,d", Math.round(value));
     }
 
+    private static boolean blank(String s) {
+        return s == null || s.trim().isEmpty();
+    }
+
     public int distance(String fromCity, String toCity) {
-        if (fromCity == null || toCity == null || fromCity.isBlank() || toCity.isBlank()) {
+        if (blank(fromCity) || blank(toCity)) {
             return 0;
         }
         if (fromCity.equals(toCity)) {
@@ -66,74 +70,67 @@ public class PricingService {
         days = Math.max(1, Math.min(90, days));
         times = Math.max(1, Math.min(60, times));
 
-        switch (service) {
-            case "ride" -> {
-                double base = 168.0;
-                double mileFee = km * 1.15;
-                double weightFee = (base + mileFee) * (Catalog.WEIGHT_FACTOR[weightIndex] - 1);
-                double safe = 20.0;
-                double subtotal = base + mileFee + weightFee + safe;
-                rows.add(row("起步价（含 10 公里）", money(base)));
-                rows.add(row("里程费 · " + km + " 公里 × ¥1.15", money(mileFee)));
-                rows.add(row("体重系数 · " + Catalog.WEIGHT_LABEL[weightIndex] + " ×" + Catalog.WEIGHT_FACTOR[weightIndex], money(weightFee)));
-                rows.add(row("平台保障与保险", money(safe)));
-                if (urgent) {
-                    double extra = subtotal * 0.25;
-                    rows.add(row("加急调度（当日发车）+25%", money(extra)));
-                    subtotal += extra;
-                }
-                total = subtotal;
+        if ("ride".equals(service)) {
+            double base = 168.0;
+            double mileFee = km * 1.15;
+            double weightFee = (base + mileFee) * (Catalog.WEIGHT_FACTOR[weightIndex] - 1);
+            double safe = 20.0;
+            double subtotal = base + mileFee + weightFee + safe;
+            rows.add(row("起步价（含 10 公里）", money(base)));
+            rows.add(row("里程费 · " + km + " 公里 × ¥1.15", money(mileFee)));
+            rows.add(row("体重系数 · " + Catalog.WEIGHT_LABEL[weightIndex] + " ×" + Catalog.WEIGHT_FACTOR[weightIndex], money(weightFee)));
+            rows.add(row("平台保障与保险", money(safe)));
+            if (urgent) {
+                double extra = subtotal * 0.25;
+                rows.add(row("加急调度（当日发车）+25%", money(extra)));
+                subtotal += extra;
             }
-            case "foster" -> {
-                int baseDay = Catalog.FOSTER_TIERS.getOrDefault(tier, 108);
-                boolean cat = "cat".equals(petType);
-                double dayPrice = baseDay * (cat ? 0.85 : 1.0);
-                double pickup = 60.0;
-                total = dayPrice * days + pickup;
-                String label = "寄养日价 · " + baseDay + " 元/天" + (cat ? "（猫 85 折）" : "");
-                rows.add(row(label, money(dayPrice) + " × " + days + " 天"));
-                rows.add(row("寄养天数", days + " 天"));
-                rows.add(row("接送服务（可选）", money(pickup)));
-                note = "连续寄养满 7 天按 95 折、满 15 天按 9 折结算，折扣在客服确认时体现。";
+            total = subtotal;
+        } else if ("foster".equals(service)) {
+            int baseDay = Catalog.FOSTER_TIERS.getOrDefault(tier, 108);
+            boolean cat = "cat".equals(petType);
+            double dayPrice = baseDay * (cat ? 0.85 : 1.0);
+            double pickup = 60.0;
+            total = dayPrice * days + pickup;
+            String label = "寄养日价 · " + baseDay + " 元/天" + (cat ? "（猫 85 折）" : "");
+            rows.add(row(label, money(dayPrice) + " × " + days + " 天"));
+            rows.add(row("寄养天数", days + " 天"));
+            rows.add(row("接送服务（可选）", money(pickup)));
+            note = "连续寄养满 7 天按 95 折、满 15 天按 9 折结算，折扣在客服确认时体现。";
+        } else if ("feed".equals(service)) {
+            double per = 58.0;
+            double traffic = 20.0;
+            total = per * times + traffic;
+            rows.add(row("单次上门 · ¥58", money(per) + " × " + times + " 次"));
+            rows.add(row("交通补贴", money(traffic)));
+            if (times >= 6) {
+                double off = total * 0.1;
+                total -= off;
+                rows.add(row("连续 6 次以上 9 折", "-" + money(off)));
             }
-            case "feed" -> {
-                double per = 58.0;
-                double traffic = 20.0;
-                total = per * times + traffic;
-                rows.add(row("单次上门 · ¥58", money(per) + " × " + times + " 次"));
-                rows.add(row("交通补贴", money(traffic)));
-                if (times >= 6) {
-                    double off = total * 0.1;
-                    total -= off;
-                    rows.add(row("连续 6 次以上 9 折", "-" + money(off)));
-                }
-                note = "每只宠物每次上门 40 分钟起，多一只加 20 元。";
+            note = "每只宠物每次上门 40 分钟起，多一只加 20 元。";
+        } else if ("escort".equals(service)) {
+            double base = 168.0;
+            double mileFee = km * 1.6;
+            double subtotal = base + mileFee;
+            rows.add(row("起步价（含 8 公里）", money(base)));
+            rows.add(row("里程费 · " + km + " 公里 × ¥1.6", money(mileFee)));
+            if (urgent) {
+                double extra = subtotal * 0.3;
+                rows.add(row("半小时加急 +30%", money(extra)));
+                subtotal += extra;
             }
-            case "escort" -> {
-                double base = 168.0;
-                double mileFee = km * 1.6;
-                double subtotal = base + mileFee;
-                rows.add(row("起步价（含 8 公里）", money(base)));
-                rows.add(row("里程费 · " + km + " 公里 × ¥1.6", money(mileFee)));
-                if (urgent) {
-                    double extra = subtotal * 0.3;
-                    rows.add(row("半小时加急 +30%", money(extra)));
-                    subtotal += extra;
-                }
-                total = subtotal;
-                note = "接送范围限同城及相邻城市，跨省接送请选择专车托运。";
-            }
-            case "health" -> {
-                rows.add(row("健康档案建档", "免费"));
-                rows.add(row("疫苗 / 体检本转录", "¥30 / 次"));
-                total = 0;
-                note = "档案服务对平台订单免费开放，单独建档收取 30 元转录费。";
-            }
-            default -> {
-                rows.add(row("托付保障", "按订单金额 3% 计费"));
-                total = 0;
-                note = "保障方案随订单自动附加，无需单独下单；如需提高保额请联系客服。";
-            }
+            total = subtotal;
+            note = "接送范围限同城及相邻城市，跨省接送请选择专车托运。";
+        } else if ("health".equals(service)) {
+            rows.add(row("健康档案建档", "免费"));
+            rows.add(row("疫苗 / 体检本转录", "¥30 / 次"));
+            total = 0;
+            note = "档案服务对平台订单免费开放，单独建档收取 30 元转录费。";
+        } else {
+            rows.add(row("托付保障", "按订单金额 3% 计费"));
+            total = 0;
+            note = "保障方案随订单自动附加，无需单独下单；如需提高保额请联系客服。";
         }
 
         int totalInt = (int) Math.round(total);

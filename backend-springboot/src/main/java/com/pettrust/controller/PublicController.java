@@ -7,7 +7,7 @@ import com.pettrust.dto.QuoteReq;
 import com.pettrust.model.User;
 import com.pettrust.service.MessageService;
 import com.pettrust.service.OrderService;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -46,7 +46,7 @@ public class PublicController {
         m.put("ok", one != null && one == 1);
         m.put("service", "pettrust-api");
         m.put("time", LocalDateTime.now().format(TIME_FMT));
-        m.put("engine", "Spring Boot 3.3.5");
+        m.put("engine", "Spring Boot 2.7.18");
         m.put("database", "MySQL");
         return m;
     }

@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -38,9 +39,58 @@ public class DataInitializer implements CommandLineRunner {
         this.encoder = encoder;
     }
 
-    private record SeedOrder(String id, String owner, String phone, String serviceKey, String serviceName,
-                             String petType, String breed, double weight, String fromCity, String toCity,
-                             String date, String status, int price, String vaccine, String note) {
+    private static class SeedOrder {
+        private final String id;
+        private final String owner;
+        private final String phone;
+        private final String serviceKey;
+        private final String serviceName;
+        private final String petType;
+        private final String breed;
+        private final double weight;
+        private final String fromCity;
+        private final String toCity;
+        private final String date;
+        private final String status;
+        private final int price;
+        private final String vaccine;
+        private final String note;
+
+        SeedOrder(String id, String owner, String phone, String serviceKey, String serviceName,
+                  String petType, String breed, double weight, String fromCity, String toCity,
+                  String date, String status, int price, String vaccine, String note) {
+            this.id = id;
+            this.owner = owner;
+            this.phone = phone;
+            this.serviceKey = serviceKey;
+            this.serviceName = serviceName;
+            this.petType = petType;
+            this.breed = breed;
+            this.weight = weight;
+            this.fromCity = fromCity;
+            this.toCity = toCity;
+            this.date = date;
+            this.status = status;
+            this.price = price;
+            this.vaccine = vaccine;
+            this.note = note;
+        }
+
+        String id() { return id; }
+        String owner() { return owner; }
+        String phone() { return phone; }
+        String serviceKey() { return serviceKey; }
+        String serviceName() { return serviceName; }
+        String petType() { return petType; }
+        String breed() { return breed; }
+        double weight() { return weight; }
+        String fromCity() { return fromCity; }
+        String toCity() { return toCity; }
+        String date() { return date; }
+        String status() { return status; }
+        int price() { return price; }
+        String vaccine() { return vaccine; }
+        String note() { return note; }
     }
 
     @Override
@@ -53,7 +103,7 @@ public class DataInitializer implements CommandLineRunner {
         }
         long demoUserId = userDao.findByUsername("kangcode").map(User::id).orElse(0L);
         if (orderDao.countAll() == 0) {
-            List<SeedOrder> seeds = List.of(
+            List<SeedOrder> seeds = Arrays.asList(
                     new SeedOrder("PT2612170112", "李女士", "13800001112", "ride", "宠物专车托运", "犬", "金毛", 28, "广州·天河", "长沙·岳麓", "2026-12-17", "运输中", 868, "已完成全部疫苗", "怕生，需要单独隔间"),
                     new SeedOrder("PT2612170109", "陈先生", "13800001109", "ride", "宠物专车托运", "猫", "布偶猫", 5, "深圳·南山", "上海·浦东", "2026-12-17", "已接宠", 1820, "已完成全部疫苗", "对鸡肉过敏"),
                     new SeedOrder("PT2612160098", "周女士", "13800001098", "foster", "家庭式寄养", "犬", "柯基", 12, "东莞·南城", "东莞·南城", "2026-12-16", "寄养中", 324, "已完成全部疫苗", "每天需要遛两次"),

@@ -7,7 +7,7 @@ import com.pettrust.dto.LoginReq;
 import com.pettrust.dto.RegisterReq;
 import com.pettrust.model.User;
 import com.pettrust.service.AuthService;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

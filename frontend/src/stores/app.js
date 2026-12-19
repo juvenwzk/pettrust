@@ -14,7 +14,7 @@ export const useAppStore = defineStore('app', {
       try {
         await api.health()
         this.apiOk = true
-        this.apiText = '接口已连接 · Spring Boot 3 + MySQL 运行中'
+        this.apiText = '接口已连接 · Spring Boot 2.7 + JDK 8 + MySQL 运行中'
         const res = await api.bootstrap(8)
         const rows = res.orders || []
         this.records = rows.map((o) => serverOrderToRecord(o))

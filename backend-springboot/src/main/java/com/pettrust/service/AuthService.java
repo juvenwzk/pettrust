@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -23,6 +22,8 @@ import java.util.Optional;
  */
 @Service
 public class AuthService {
+
+    private static final char[] HEX = "0123456789abcdef".toCharArray();
 
     private final UserDao userDao;
     private final SessionDao sessionDao;
@@ -39,6 +40,20 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
         this.attempts = attempts;
         this.sessionDays = sessionDays;
+    }
+
+    private static boolean blank(String s) {
+        return s == null || s.trim().isEmpty();
+    }
+
+    private static String toHex(byte[] bytes) {
+        char[] out = new char[bytes.length * 2];
+        for (int i = 0; i < bytes.length; i++) {
+            int v = bytes[i] & 0xFF;
+            out[i * 2] = HEX[v >>> 4];
+            out[i * 2 + 1] = HEX[v & 0x0F];
+        }
+        return new String(out);
     }
 
     public Map<String, Object> register(RegisterReq req) {
@@ -80,13 +95,13 @@ public class AuthService {
     }
 
     public void logout(String token) {
-        if (token != null && !token.isBlank()) {
+        if (!blank(token)) {
             sessionDao.delete(token);
         }
     }
 
     public Optional<User> sessionUser(String token) {
-        if (token == null || token.isBlank()) {
+        if (blank(token)) {
             return Optional.empty();
         }
         return sessionDao.findUserByToken(token);
@@ -95,7 +110,7 @@ public class AuthService {
     public String issueToken(long userId) {
         byte[] bytes = new byte[16];
         random.nextBytes(bytes);
-        String token = HexFormat.of().formatHex(bytes);
+        String token = toHex(bytes);
         sessionDao.deleteExpired();
         sessionDao.insert(token, userId, LocalDateTime.now().plusDays(sessionDays));
         return token;

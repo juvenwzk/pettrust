@@ -3,8 +3,8 @@ package com.pettrust.config;
 import com.pettrust.common.ApiException;
 import com.pettrust.model.User;
 import com.pettrust.service.AuthService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.cors.CorsUtils;
@@ -37,9 +37,10 @@ public class AuthInterceptor implements HandlerInterceptor {
         if (user != null) {
             request.setAttribute(USER_ATTR, user);
         }
-        if (!(handler instanceof HandlerMethod hm)) {
+        if (!(handler instanceof HandlerMethod)) {
             return true;
         }
+        HandlerMethod hm = (HandlerMethod) handler;
         boolean needAdmin = hm.hasMethodAnnotation(RequireAdmin.class)
                 || hm.getBeanType().isAnnotationPresent(RequireAdmin.class);
         boolean needLogin = needAdmin

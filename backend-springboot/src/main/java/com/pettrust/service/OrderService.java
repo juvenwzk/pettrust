@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 订单核心业务：
@@ -69,7 +70,7 @@ public class OrderService {
         res.put("cities", Catalog.CITIES);
         res.put("stats", stats());
         List<Map<String, Object>> orders = orderDao.listRecent(lim).stream()
-                .map(o -> toView(o, viewer)).toList();
+                .map(o -> toView(o, viewer)).collect(Collectors.toList());
         res.put("orders", orders);
         res.put("status_flow", Catalog.STATUS_FLOW);
         res.put("server_time", now());
@@ -161,8 +162,8 @@ public class OrderService {
         String dateStr = d.toString();
         String id = nextOrderId(dateStr);
         // 订单归属固定取当前登录账号，忽略前端传的 owner / phone，避免冒名下单
-        String owner = (user.nickname() != null && !user.nickname().isBlank()) ? user.nickname() : user.username();
-        String phone = (user.phone() != null && !user.phone().isBlank()) ? user.phone() : req.phone().trim();
+        String owner = (user.nickname() != null && !user.nickname().trim().isEmpty()) ? user.nickname() : user.username();
+        String phone = (user.phone() != null && !user.phone().trim().isEmpty()) ? user.phone() : req.phone().trim();
         Order order = new Order(id, owner, phone, user.id(), serviceKey,
                 (String) svc.get("name"), req.petType().trim(), req.breed().trim(), weight,
                 req.fromCity().trim(), req.toCity().trim(), dateStr, "已预约", price,
@@ -191,7 +192,7 @@ public class OrderService {
         if (rows == 0) {
             throw new ApiException(409, "订单状态刚刚发生了变化，请刷新后重试");
         }
-        String operator = admin.nickname() != null && !admin.nickname().isBlank() ? admin.nickname() : admin.username();
+        String operator = admin.nickname() != null && !admin.nickname().trim().isEmpty() ? admin.nickname() : admin.username();
         logDao.insert(id, "状态推进", o.status(), target, operator, "调度后台操作");
         return detail(id, admin);
     }
@@ -212,7 +213,7 @@ public class OrderService {
         if (rows == 0) {
             throw new ApiException(409, "订单状态刚刚发生了变化，请刷新后重试");
         }
-        String operator = (user.nickname() != null && !user.nickname().isBlank()) ? user.nickname() : user.username();
+        String operator = (user.nickname() != null && !user.nickname().trim().isEmpty()) ? user.nickname() : user.username();
         logDao.insert(id, "取消订单", "已预约", Catalog.STATUS_CANCELLED, operator, "用户主动取消");
         return detail(id, user);
     }

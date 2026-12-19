@@ -2,9 +2,9 @@
 
 > 课程项目《Web 开发技术项目设计》(J1602092) —— 宠物专车托运 / 家庭式寄养 / 上门喂养 / 宠物健康档案 / 门到门接送 / 托付保障
 
-**Spring Boot 3.3.5 + MySQL 8 + Vue 3.5 + Vite 5 + Vue Router 4 + Pinia + Axios**。
+**Spring Boot 2.7.18（JDK 8）+ MySQL 8 + Vue 3.5 + Vite 5 + Vue Router 4 + Pinia + Axios**。
 
-- 后端：Spring Boot 3.3.5（Java 17，Maven），内嵌 Tomcat，同时托管构建后的前端静态页面，一个 jar 即可运行
+- 后端：Spring Boot 2.7.18（JDK 8，Maven），内嵌 Tomcat，同时托管构建后的前端静态页面，一个 jar 即可运行
 - 数据库：MySQL 8，首次启动自动建库（`pettrust_db`）、幂等建表并写入演示账号与 13 条演示订单
 - 前端：Vue 3 组合式/选项式混编、Vue Router 4（hash 模式）、Pinia 状态管理、Axios 统一请求层，Vite 构建产物直接输出到后端 `static` 目录
 - 业务：登录注册（BCrypt + Bearer 会话 + 登录限速）、服务端报价、下单（服务端重算价格与归属）、服务端分页/搜索/脱敏、订单状态机（乐观锁 + 流转日志）、取消/删除权限、客户留言与调度后台（订单状态推进 + 留言处理）
@@ -14,7 +14,7 @@
 双击根目录 `一键启动.bat`，会自动：
 
 1. 检查本机 MySQL 服务（默认 `127.0.0.1:3306`，账号 `root / 123456`，库名 `pettrust_db`；可用环境变量 `DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME` 覆盖）
-2. 查找 JDK 17+（实测 JDK 21）
+2. 查找 JDK 8（优先 JDK 8，实测 Oracle JDK 1.8.0_261；未安装时兼容更高版本运行）
 3. 如果 `backend-springboot/target/pettrust-server.jar` 不存在，使用 `mvnw.cmd`（Maven Wrapper 3.9.16）自动打包
 4. 在 8080~8085 中选择空闲端口启动 Spring Boot，轮询 `/api/health` 就绪后打开浏览器
 
@@ -46,9 +46,9 @@ npm run build      # 输出到 backend-springboot/src/main/resources/static
 pettrust/
 ├─ 一键启动.bat                    # 启动入口（纯 ASCII 包装器，调用 scripts/start.ps1）
 ├─ scripts/
-│  ├─ start.ps1                    # 检查 MySQL / JDK 17+ / 打包 jar / 选端口 / 等健康检查 / 开浏览器
+│  ├─ start.ps1                    # 检查 MySQL / JDK 8 / 打包 jar / 选端口 / 等健康检查 / 开浏览器
 │  └─ gen_china_map.py             # 生成首页地图数据 → frontend/src/data/chinaMap.js
-├─ backend-springboot/             # Spring Boot 3.3.5 + MySQL 8 后端（Maven）
+├─ backend-springboot/             # Spring Boot 2.7.18（JDK 8）+ MySQL 8 后端（Maven）
 │  ├─ pom.xml
 │  ├─ mvnw / mvnw.cmd / .mvn/      # Maven Wrapper（3.9.16）
 │  └─ src/
@@ -103,7 +103,7 @@ pettrust/
 
 | 方法 | 路径 | 权限 | 说明 |
 | --- | --- | --- | --- |
-| GET | `/api/health` | 公开 | 返回 `service=pettrust-api`、`engine=Spring Boot 3.3.5`、`database=MySQL` |
+| GET | `/api/health` | 公开 | 返回 `service=pettrust-api`、`engine=Spring Boot 2.7.18`、`database=MySQL` |
 | GET | `/api/bootstrap?limit=` | 公开 | 首屏数据：服务、城市、统计、最新订单（默认 8 条） |
 | GET | `/api/services` | 公开 | 6 项服务 |
 | GET | `/api/cities` | 公开 | 17 个开通城市 |
@@ -140,4 +140,4 @@ pettrust/
 
 ## 版本说明
 
-当前仓库只保留 Spring Boot 3.3 + MySQL 8 + Vue 3 版本；旧版 FastAPI + SQLite + Vue 2 的代码、静态资源与历史文档均已移除。
+当前仓库只保留 Spring Boot 2.7（JDK 8）+ MySQL 8 + Vue 3 版本；旧版 FastAPI + SQLite + Vue 2 的代码、静态资源与历史文档均已移除。

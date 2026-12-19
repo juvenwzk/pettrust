@@ -1,5 +1,5 @@
 ﻿# 宠信 PetTrust 一键启动脚本（由根目录 一键启动.bat 调用）
-# 技术栈：Spring Boot 3.3（内嵌 Tomcat + 打包后的 Vue 3 静态页面）+ MySQL 8
+# 技术栈：Spring Boot 2.7（JDK 8，内嵌 Tomcat + 打包后的 Vue 3 静态页面）+ MySQL 8
 # 兼容 Windows PowerShell 5.1 与 PowerShell 7
 # 可选环境变量：
 #   PETTRUST_PORT        强制使用指定端口（默认在 8080~8085 中自动挑选空闲端口）
@@ -25,7 +25,7 @@ function Fail([string]$Message) {
 
 Write-Host '=========================================================='
 Write-Host '   宠信 PetTrust  宠物托运官网   一键启动'
-Write-Host '   后端：Spring Boot 3.3 + MySQL 8   前端：Vue 3 + Vite'
+Write-Host '   后端：Spring Boot 2.7 + JDK 8 + MySQL 8   前端：Vue 3 + Vite'
 Write-Host '=========================================================='
 Write-Host ''
 
@@ -71,7 +71,7 @@ if (-not (Test-Tcp $DbHost $DbPort)) {
 }
 Write-Host ("[1/4] MySQL 已就绪：$DbHost`:$DbPort（数据库 $DbName，首次启动自动建库建表并写入演示数据）")
 
-# ---------- 2/4 检查 JDK 17+ ----------
+# ---------- 2/4 检查 JDK 8（优先 JDK 8，未安装时兼容更高版本运行） ----------
 function Get-JavaMajor([string]$Exe) {
     try {
         $out = (& $Exe -version 2>&1 | Out-String)
@@ -96,14 +96,22 @@ foreach ($base in @('C:\Program Files\Java', 'C:\Program Files\Eclipse Adoptium'
 
 $JavaExe = $null
 $JavaVer = 0
+$FallbackExe = $null
+$FallbackVer = 0
 foreach ($cand in $javaCandidates) {
     if ($cand -and (Test-Path -LiteralPath $cand)) {
         $maj = Get-JavaMajor $cand
-        if ($maj -ge 17) { $JavaExe = $cand; $JavaVer = $maj; break }
+        if ($maj -eq 8) { $JavaExe = $cand; $JavaVer = $maj; break }
+        if ($maj -gt 8 -and -not $FallbackExe) { $FallbackExe = $cand; $FallbackVer = $maj }
     }
 }
+if (-not $JavaExe -and $FallbackExe) {
+    $JavaExe = $FallbackExe
+    $JavaVer = $FallbackVer
+    Write-Host ("[2/4] 未找到 JDK 8，改用 Java " + $JavaVer + " 运行（后端为 Java 8 字节码，可在更高版本上兼容运行）")
+}
 if (-not $JavaExe) {
-    Fail '没有找到 JDK 17 或更高版本。请安装 JDK 17 / 21（如 https://adoptium.net/ 或 Oracle JDK），安装后重新双击本文件。'
+    Fail '没有找到 JDK 8 或更高版本。请安装 JDK 8（如 https://adoptium.net/ 或 Oracle JDK 8），安装后重新双击本文件。'
 }
 $JavaHome = Split-Path -Parent (Split-Path -Parent $JavaExe)
 Write-Host ("[2/4] Java " + $JavaVer + " 已就绪：" + $JavaExe)

@@ -42,7 +42,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 宠信 PetTrust · v2.0 · Spring Boot 3 + MySQL 8 + Vue 3 课程作业演示站点</span>
+        <span>© 2026 宠信 PetTrust · v2.0 · Spring Boot 2.7 (JDK 8) + MySQL 8 + Vue 3 课程作业演示站点</span>
         <span class="api-state" :class="{ 'is-ok': appStore.apiOk }">
           <i class="api-dot"></i><span>{{ appStore.apiText }}</span>
         </span>

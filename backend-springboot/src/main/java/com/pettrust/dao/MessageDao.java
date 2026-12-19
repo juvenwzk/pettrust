@@ -61,7 +61,7 @@ public class MessageDao {
     public long count(String keyword) {
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM messages");
         List<Object> args = new ArrayList<>();
-        if (keyword != null && !keyword.isBlank()) {
+        if (keyword != null && !keyword.trim().isEmpty()) {
             sql.append(" WHERE (name LIKE ? OR phone LIKE ? OR content LIKE ?)");
             String like = "%" + keyword.trim() + "%";
             args.add(like);
@@ -75,7 +75,7 @@ public class MessageDao {
     public List<Message> search(String keyword, int limit, int offset) {
         StringBuilder sql = new StringBuilder("SELECT * FROM messages");
         List<Object> args = new ArrayList<>();
-        if (keyword != null && !keyword.isBlank()) {
+        if (keyword != null && !keyword.trim().isEmpty()) {
             sql.append(" WHERE (name LIKE ? OR phone LIKE ? OR content LIKE ?)");
             String like = "%" + keyword.trim() + "%";
             args.add(like);

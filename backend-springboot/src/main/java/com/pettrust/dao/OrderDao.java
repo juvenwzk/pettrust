@@ -59,19 +59,19 @@ public class OrderDao {
     private void appendWhere(StringBuilder sql, List<Object> args,
                              String service, String keyword, String status, Long mineUserId) {
         List<String> conds = new ArrayList<>();
-        if (service != null && !service.isBlank()) {
+        if (service != null && !service.trim().isEmpty()) {
             conds.add("(service_name LIKE ? OR service_key = ?)");
             args.add(service + "%");
             args.add(service);
         }
-        if (keyword != null && !keyword.isBlank()) {
+        if (keyword != null && !keyword.trim().isEmpty()) {
             conds.add("(id LIKE ? OR breed LIKE ? OR from_city LIKE ? OR to_city LIKE ? OR owner LIKE ?)");
             String like = "%" + keyword.trim() + "%";
             for (int i = 0; i < 5; i++) {
                 args.add(like);
             }
         }
-        if (status != null && !status.isBlank()) {
+        if (status != null && !status.trim().isEmpty()) {
             conds.add("status = ?");
             args.add(status);
         }
